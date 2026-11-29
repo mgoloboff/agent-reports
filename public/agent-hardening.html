@@ -926,59 +926,54 @@
               <path class="rel-edge" data-from="supply" data-to="cpm" style="animation-delay:0.5s" marker-end="url(#rel-arrow)" d="M450,72 C490,72 490,142 530,142"/>
               <path class="rel-edge" data-from="demand" data-to="cpm" style="animation-delay:0.6s" marker-end="url(#rel-arrow)" d="M450,222 C490,222 490,142 530,142"/>
               <!-- Edge labels -->
-              <text class="rel-edge-label rel-anim" data-from="competitor" data-to="supply" style="animation-delay:0.4s" x="232" y="64">-$40K supply</text>
-              <text class="rel-edge-label rel-anim" data-from="blackfriday" data-to="demand" style="animation-delay:0.5s" x="232" y="214">+18% seasonal</text>
-              <text class="rel-edge-label rel-anim" data-from="supply" data-to="cpm" style="animation-delay:0.7s" x="472" y="98">-23% impr.</text>
+              <text class="rel-edge-label rel-anim" data-from="competitor" data-to="supply" style="animation-delay:0.4s" x="232" y="64">–$40K/wk</text>
+              <text class="rel-edge-label rel-anim" data-from="blackfriday" data-to="demand" style="animation-delay:0.5s" x="232" y="214">peak season</text>
+              <text class="rel-edge-label rel-anim" data-from="supply" data-to="cpm" style="animation-delay:0.7s" x="472" y="98">–23% impr.</text>
               <text class="rel-edge-label rel-anim" data-from="demand" data-to="cpm" style="animation-delay:0.8s" x="472" y="192">+3 buyers</text>
               <!-- Node 1: Competitor Exit -->
               <g class="rel-node rel-anim" style="animation-delay:0.1s" data-id="competitor" onclick="relSelect('competitor')">
                 <rect class="rel-node-bg" x="15" y="32" width="185" height="80" rx="10"/>
                 <text class="rel-node-label" x="27" y="55">Competitor Exit</text>
-                <text class="rel-node-sub" x="27" y="70">MediaNet pulled $40K/week</text>
-                <text class="rel-node-sub" x="27" y="82">from programmatic</text>
-                <text class="rel-node-kind" x="27" y="102">CAMPAIGN</text>
-                <circle cx="168" cy="99" r="4" class="rel-health-ok"/>
-                <text class="rel-health-text rel-health-ok" x="176" y="103">OK</text>
+                <text class="rel-node-sub" x="27" y="73">MediaNet · –$40K/wk</text>
+                <text class="rel-node-kind" x="27" y="100">CAMPAIGN</text>
+                <circle cx="168" cy="97" r="4" class="rel-health-ok"/>
+                <text class="rel-health-text rel-health-ok" x="176" y="101">OK</text>
               </g>
               <!-- Node 2: Black Friday Season -->
               <g class="rel-node rel-anim" style="animation-delay:0.15s" data-id="blackfriday" onclick="relSelect('blackfriday')">
                 <rect class="rel-node-bg" x="15" y="182" width="185" height="80" rx="10"/>
                 <text class="rel-node-label" x="27" y="205">Black Friday Season</text>
-                <text class="rel-node-sub" x="27" y="220">Pre-season buying pressure</text>
-                <text class="rel-node-sub" x="27" y="232">Nov 18–24</text>
-                <text class="rel-node-kind" x="27" y="252">MARKET</text>
-                <circle cx="168" cy="249" r="4" class="rel-health-ok"/>
-                <text class="rel-health-text rel-health-ok" x="176" y="253">OK</text>
+                <text class="rel-node-sub" x="27" y="223">Nov 18–24 · LATAM</text>
+                <text class="rel-node-kind" x="27" y="250">MARKET</text>
+                <circle cx="168" cy="247" r="4" class="rel-health-ok"/>
+                <text class="rel-health-text rel-health-ok" x="176" y="251">OK</text>
               </g>
               <!-- Node 3: Supply Drop -->
               <g class="rel-node rel-anim" style="animation-delay:0.3s" data-id="supply" onclick="relSelect('supply')">
                 <rect class="rel-node-bg" x="265" y="32" width="185" height="80" rx="10"/>
-                <text class="rel-node-label" x="277" y="55">Supply Drop -23%</text>
-                <text class="rel-node-sub" x="277" y="70">Available impressions</text>
-                <text class="rel-node-sub" x="277" y="82">dropped week-over-week</text>
-                <text class="rel-node-kind" x="277" y="102">INVENTORY</text>
-                <circle cx="405" cy="99" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="413" y="103">Warning</text>
+                <text class="rel-node-label" x="277" y="55">Supply –23%</text>
+                <text class="rel-node-sub" x="277" y="73">Impressions week-over-week</text>
+                <text class="rel-node-kind" x="277" y="100">INVENTORY</text>
+                <circle cx="440" cy="97" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="392" y="101">Warning</text>
               </g>
               <!-- Node 4: Demand Surge -->
               <g class="rel-node rel-anim" style="animation-delay:0.35s" data-id="demand" onclick="relSelect('demand')">
                 <rect class="rel-node-bg" x="265" y="182" width="185" height="80" rx="10"/>
                 <text class="rel-node-label" x="277" y="205">Demand Surge</text>
-                <text class="rel-node-sub" x="277" y="220">3 new advertisers entered</text>
-                <text class="rel-node-sub" x="277" y="232">Argentina DSP market</text>
-                <text class="rel-node-kind" x="277" y="252">MARKET</text>
-                <circle cx="405" cy="249" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="413" y="253">Warning</text>
+                <text class="rel-node-sub" x="277" y="223">+3 new buyers entered</text>
+                <text class="rel-node-kind" x="277" y="250">MARKET</text>
+                <circle cx="440" cy="247" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="392" y="251">Warning</text>
               </g>
-              <!-- Node 5: Argentina CPM (outcome, selected by default) -->
+              <!-- Node 5: Argentina CPM (outcome) -->
               <g class="rel-node rel-anim active" style="animation-delay:0.5s" data-id="cpm" onclick="relSelect('cpm')">
-                <rect class="rel-node-bg" x="530" y="92" width="195" height="100" rx="10"/>
-                <text class="rel-node-label" x="542" y="118">Argentina CPM</text>
-                <text class="rel-node-sub" x="542" y="134">$5.14 peak — up 11%</text>
-                <text class="rel-node-sub" x="542" y="146">vs prior week</text>
-                <text class="rel-node-kind" x="542" y="178">METRIC</text>
-                <circle cx="690" cy="175" r="4" class="rel-health-critical"/>
-                <text class="rel-health-text rel-health-critical" x="698" y="179">Critical</text>
+                <rect class="rel-node-bg" x="530" y="92" width="185" height="100" rx="10"/>
+                <text class="rel-node-label" x="542" y="122">Argentina CPM</text>
+                <text class="rel-node-sub" x="542" y="142">↑ 11% · $5.14 peak</text>
+                <text class="rel-node-kind" x="542" y="174">METRIC</text>
+                <circle cx="707" cy="171" r="4" class="rel-health-critical"/>
+                <text class="rel-health-text rel-health-critical" x="659" y="175">Critical</text>
               </g>
             </svg>
           </div>
