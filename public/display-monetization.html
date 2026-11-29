@@ -818,10 +818,16 @@
       overflow: hidden;
       line-height: 1.5;
       left: 14px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
     }
-    .chat-suggestion::after {
+    .chat-suggestion-inner {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .chat-suggestion-inner::after {
       content: '|';
       opacity: 1;
       animation: blink-caret 0.75s step-end infinite;
@@ -1479,7 +1485,7 @@
   <div class="chat-quote" id="chatQuote"></div>
   <div class="chat-input-row">
     <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask agent..."></textarea>
-    <div class="chat-suggestion" id="chatSuggestion" style="display:none;"></div>
+    <div class="chat-suggestion" id="chatSuggestion" style="display:none;"><span class="chat-suggestion-inner" id="chatSuggestionInner"></span></div>
   </div>
 </div>
 <script>
@@ -1560,17 +1566,30 @@
 
   var SUGGESTION_TEXT = 'What was the CPM last week in Argentina on Amazon?';
   var suggestionEl = document.getElementById('chatSuggestion');
+  var suggestionInner = document.getElementById('chatSuggestionInner');
   var typingTimer = null;
   var typingIdx = 0;
+
+  function scrollSuggestionToEnd() {
+    var containerW = suggestionEl.offsetWidth;
+    var textW = suggestionInner.scrollWidth;
+    if (textW > containerW) {
+      suggestionInner.style.transform = 'translateX(' + (containerW - textW) + 'px)';
+    } else {
+      suggestionInner.style.transform = '';
+    }
+  }
 
   function startTyping() {
     if (document.getElementById('chatInput').value.length > 0) return;
     typingIdx = 0;
-    suggestionEl.textContent = '';
+    suggestionInner.textContent = '';
+    suggestionInner.style.transform = '';
     suggestionEl.style.display = 'block';
     function typeNext() {
       if (typingIdx <= SUGGESTION_TEXT.length && document.getElementById('chatInput').value.length === 0) {
-        suggestionEl.textContent = SUGGESTION_TEXT.slice(0, typingIdx);
+        suggestionInner.textContent = SUGGESTION_TEXT.slice(0, typingIdx);
+        scrollSuggestionToEnd();
         typingIdx++;
         typingTimer = setTimeout(typeNext, 38);
       }
@@ -1581,7 +1600,8 @@
   function stopTyping() {
     clearTimeout(typingTimer);
     suggestionEl.style.display = 'none';
-    suggestionEl.textContent = '';
+    suggestionInner.textContent = '';
+    suggestionInner.style.transform = '';
     typingIdx = 0;
   }
 
