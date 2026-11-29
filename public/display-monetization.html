@@ -1615,7 +1615,7 @@
   document.getElementById('chatInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      var query = this.value.trim() || suggestionInner.textContent.trim();
+      var query = this.value.trim() || (suggestionEl.style.display !== 'none' ? SUGGESTION_TEXT : '');
       if (query) {
         try { sessionStorage.setItem('ah_question', query); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
         window.location.href = 'agent-hardening.html';
