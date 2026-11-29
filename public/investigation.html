@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AdOps Investigation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════ */
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-surface: #f6f7fb;
+  --bg-ai-tint: #faf8ff;
+
+  /* Type */
+  --fg: #1c2833;
+  --fg-sec: #4a5568;
+  --fg-muted: #676879;
+
+  /* Borders */
+  --border: #c3c6d4;
+  --border-subtle: #ecedf5;
+
+  /* Brand */
+  --primary: #0073ea;
+
+  /* Status */
+  --success: #00c875;
+  --danger: #d83a52;
+  --warning: #f5a623;
+
+  /* AI */
+  --ai-grad: linear-gradient(180deg, #c084fc 0%, #818cf8 100%);
+  --ai-grad-h: linear-gradient(135deg, #c084fc 0%, #818cf8 100%);
+  --anomaly-row: rgba(192, 132, 252, 0.04);
+
+  /* Layout */
+  --navbar-h: 50px;
+  --tabbar-h: 42px;
+  --steering-h: 112px;
+  --max-w: 720px;
+
+  /* Radius & shadow */
+  --r: 8px;
+  --shadow: 0 4px 16px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111318;
+    --bg-surface: #1a1d28;
+    --bg-ai-tint: #13101e;
+    --fg: #e4e8f0;
+    --fg-sec: #8a93a8;
+    --fg-muted: #6b7191;
+    --border: #282b3a;
+    --border-subtle: #1f2130;
+    --anomaly-row: rgba(192, 132, 252, 0.07);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111318;
+  --bg-surface: #1a1d28;
+  --bg-ai-tint: #13101e;
+  --fg: #e4e8f0;
+  --fg-sec: #8a93a8;
+  --fg-muted: #6b7191;
+  --border: #282b3a;
+  --border-subtle: #1f2130;
+  --anomaly-row: rgba(192, 132, 252, 0.07);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Figtree', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════
+   APP SHELL
+   ═══════════════════════════════════════ */
+#app { height: 100%; position: relative; }
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  background: var(--bg);
+}
+.view.active { opacity: 1; pointer-events: auto; }
+
+/* ═══════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════ */
+.navbar {
+  height: var(--navbar-h);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 max(20px, env(safe-area-inset-left,0px));
+  gap: 20px;
+  background: var(--bg);
+  flex-shrink: 0;
+  z-index: 10;
+}
+.brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--primary);
+  letter-spacing: -.3px;
+  display: flex; align-items: center; gap: 5px;
+  user-select: none;
+}
+.brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.sep { width: 1px; height: 24px; background: var(--border); }
+.nav-links { display: flex; gap: 2px; flex: 1; }
+.nav-link {
+  font-size: 13px; font-weight: 500;
+  color: var(--fg-muted); padding: 5px 10px;
+  border-radius: 6px; cursor: pointer;
+  border: none; background: none; font-family: 'Figtree', sans-serif;
+  transition: background 150ms, color 150ms;
+}
+.nav-link:hover { background: var(--bg-surface); color: var(--fg); }
+.nav-link.active { background: var(--bg-surface); color: var(--fg); }
+.avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff; cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   REPORT VIEW
+   ═══════════════════════════════════════ */
+.report-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 24px max(24px,env(safe-area-inset-right,0px)) 40px max(24px,env(safe-area-inset-left,0px));
+}
+
+.report-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px; margin-bottom: 20px;
+}
+.report-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px; font-weight: 600; line-height: 28px;
+}
+.report-meta { font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+.btn-row { display: flex; gap: 8px; flex-shrink: 0; }
+.btn {
+  height: 32px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--fg-sec);
+  font-size: 12px; font-family: 'Figtree', sans-serif; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; gap: 5px;
+  transition: border-color 150ms, background 150ms;
+}
+.btn:hover { background: var(--bg-surface); border-color: #a8abc0; }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { background: #0062c5; }
+
+.ctrl-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+}
+
+/* AI banner */
+.ai-banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--anomaly-row);
+  border: 1px solid rgba(192,132,252,.2);
+  border-radius: var(--r); margin-bottom: 16px;
+  font-size: 13px;
+}
+.ai-banner strong { font-weight: 600; }
+.ai-banner-pill {
+  margin-left: auto; flex-shrink: 0;
+  font-size: 11px; font-weight: 600; color: var(--fg-muted);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 6px;
+}
+
+/* Table */
+.tbl-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; overflow-x: auto;
+}
+table.rt {
+  width: 100%; border-collapse: collapse; min-width: 640px;
+}
+.rt th {
+  background: var(--bg-surface);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase;
+  color: var(--fg-muted); padding: 10px 16px;
+  text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.rt th:not(:first-child) { text-align: right; }
+.rt td {
+  padding: 11px 16px; font-size: 13px;
+  border-bottom: 1px solid var(--border); color: var(--fg);
+  white-space: nowrap; vertical-align: middle;
+}
+.rt td:not(:first-child) { text-align: right; }
+.rt tr:last-child td { border-bottom: none; }
+.rt tbody tr:not(.arow) { transition: background 150ms; }
+.rt tbody tr:not(.arow):hover { background: var(--bg-surface); }
+
+/* Anomaly row */
+.arow { position: relative; background: var(--anomaly-row); }
+.arow::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--ai-grad); pointer-events: none;
+}
+.arow:hover { background: rgba(192,132,252,.07); }
+
+.pl-cell { display: flex; align-items: center; gap: 7px; }
+.pl-name { font-weight: 500; }
+
+.spark {
+  width: 15px; height: 15px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.anom-val { font-weight: 700; }
+.anom-warn { color: var(--warning); }
+.anom-danger { color: var(--danger); }
+
+.inv-btn {
+  display: none; align-items: center; gap: 5px;
+  padding: 5px 10px; background: var(--primary);
+  color: #fff; border: none; border-radius: 6px;
+  font-size: 12px; font-family: 'Figtree', sans-serif; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: background 150ms;
+}
+.inv-btn:hover { background: #0062c5; }
+.arow:hover .inv-btn { display: flex; }
+.action-cell { padding-right: 12px !important; }
+
+/* ═══════════════════════════════════════
+   INVESTIGATION VIEW
+   ═══════════════════════════════════════ */
+
+/* Tab bar */
+.tabbar {
+  height: var(--tabbar-h);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-end;
+  padding: 0 max(20px,env(safe-area-inset-left,0px));
+  background: var(--bg); flex-shrink: 0;
+}
+.tab {
+  display: flex; align-items: center; gap: 5px;
+  padding: 8px 16px; height: 100%;
+  font-size: 13px; font-family: 'Figtree', sans-serif; font-weight: 500;
+  color: var(--fg-muted); border: none; background: none;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; white-space: nowrap;
+  transition: color 150ms;
+  position: relative;
+}
+.tab:hover { color: var(--fg); }
+.tab.active-tab { color: var(--fg); font-weight: 600; }
+.tab.active-tab::after {
+  content: ''; position: absolute;
+  left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--ai-grad-h);
+}
+
+/* Investigation content */
+.inv-wrap {
+  flex: 1; overflow: hidden; position: relative;
+  background: var(--bg-ai-tint);
+}
+.inv-scroll {
+  height: 100%; overflow-y: auto;
+  padding-bottom: calc(var(--steering-h) + 16px);
+}
+.inv-content {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 28px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));
+}
+
+/* ── AnomalyHeader ── */
+.anom-header { margin-bottom: 24px; }
+.anom-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px; font-weight: 600; line-height: 28px;
+  color: var(--fg); margin-bottom: 14px;
+  text-wrap: balance;
+}
+.metric-row {
+  display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+}
+.kpi { display: flex; flex-direction: column; gap: 2px; }
+.kpi-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted);
+}
+.kpi-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px; font-weight: 700; line-height: 1;
+}
+.kpi-num.warn { color: var(--warning); }
+.kpi-num.danger { color: var(--danger); }
+.kpi-delta {
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 3px;
+  padding-bottom: 4px;
+}
+.kpi-delta.warn { color: var(--warning); }
+.kpi-delta.danger { color: var(--danger); }
+.kpi-secondary { opacity: .6; }
+.kpi-secondary .kpi-num { font-size: 20px; color: var(--fg); }
+
+.anom-tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.atag {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+  border: 1px solid var(--border); color: var(--fg-muted); background: var(--bg);
+}
+
+/* ── EvidenceSnapshot ── */
+.evidence {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 20px; overflow: hidden;
+}
+.evidence-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none;
+}
+.evidence-head:hover { background: var(--bg-surface); }
+.evidence-hl {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--fg-muted);
+}
+.ev-ts { font-size: 11px; color: var(--fg-muted); }
+.ev-chevron { transition: transform 200ms; }
+.evidence.collapsed .ev-chevron { transform: rotate(-90deg); }
+.ev-table-wrap { overflow-x: auto; }
+.ev-table { width: 100%; border-collapse: collapse; min-width: 440px; }
+.ev-table th {
+  font-size: 10px; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--fg-muted);
+  padding: 8px 12px; background: var(--bg-surface);
+  border-bottom: 1px solid var(--border); text-align: left;
+}
+.ev-table th:not(:first-child) { text-align: right; }
+.ev-table td {
+  padding: 8px 12px; font-size: 12px;
+  color: var(--fg); border-bottom: 1px solid var(--border);
+}
+.ev-table td:not(:first-child) { text-align: right; }
+.ev-table tr:last-child td { border-bottom: none; }
+.ev-cell-anom {
+  position: relative; font-weight: 600; color: var(--warning);
+  padding-left: 14px !important;
+}
+.ev-cell-anom::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--ai-grad);
+}
+.ev-collapsed {
+  display: none; padding: 9px 14px;
+  font-size: 12px; color: var(--fg-muted);
+  cursor: pointer; align-items: center; gap: 6px;
+}
+.evidence.collapsed .ev-table-wrap { display: none; }
+.evidence.collapsed .ev-collapsed { display: flex; }
+
+/* ── AI Summary ── */
+.ai-summary {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 12px 14px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--r);
+  margin-bottom: 20px;
+}
+.ai-summary-text {
+  font-size: 13px; font-style: italic;
+  color: var(--fg-muted); line-height: 20px;
+}
+.ai-summary-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
+.based-on {
+  font-size: 11px; color: var(--primary);
+  font-style: normal; cursor: pointer;
+  margin-left: 4px; text-decoration: none;
+}
+.based-on:hover { text-decoration: underline; }
+
+/* ── Section label ── */
+.sec-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--fg-muted);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+
+/* ── AI Insight Cards ── */
+.cards-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+.ai-card {
+  position: relative; background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; padding-left: 2px;
+}
+.ai-card::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--ai-grad); border-radius: 2px 0 0 2px;
+  transition: background 300ms;
+}
+.ai-card.verified::before { background: var(--success); }
+
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px 8px 12px; gap: 8px;
+}
+.card-head-left { display: flex; align-items: center; gap: 6px; }
+.card-label { font-size: 12px; font-weight: 600; color: var(--fg); }
+.card-body {
+  padding: 0 14px 12px 12px;
+  font-size: 13px; color: var(--fg); line-height: 20px;
+}
+.card-body strong { font-weight: 600; }
+.card-footnote {
+  display: none; padding: 7px 14px 10px 12px;
+  font-size: 11px; color: var(--fg-muted);
+  border-top: 1px solid var(--border-subtle);
+  align-items: center; gap: 5px;
+}
+.ai-card.verified .card-footnote { display: flex; }
+
+.verify-btn {
+  flex-shrink: 0; padding: 4px 10px;
+  border: 1px solid var(--border); border-radius: 5px;
+  background: none; color: var(--fg-muted);
+  font-size: 11px; font-family: 'Figtree', sans-serif; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 4px;
+  transition: border-color 150ms, background 150ms;
+}
+.verify-btn:hover { border-color: #a8abc0; background: var(--bg-surface); }
+.ai-card.verified .verify-btn { display: none; }
+
+.verified-badge {
+  display: none; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; color: var(--success);
+}
+.ai-card.verified .verified-badge { display: flex; }
+
+/* ── Popover ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; background: rgba(0,0,0,.2);
+}
+.overlay.open { display: block; }
+.popover {
+  position: fixed; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow); padding: 16px; width: 284px; z-index: 101;
+}
+.pop-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 600; margin-bottom: 10px;
+}
+.pop-label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--fg-muted); letter-spacing: .03em; margin-bottom: 6px;
+}
+.pop-textarea {
+  width: 100%; min-height: 70px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-surface); color: var(--fg);
+  font-family: 'Figtree', sans-serif; font-size: 13px;
+  resize: none; outline: none; display: block;
+  transition: border-color 150ms;
+}
+.pop-textarea:focus { border-color: var(--primary); }
+.pop-actions {
+  display: flex; justify-content: flex-end;
+  align-items: center; gap: 8px; margin-top: 10px;
+}
+.pop-cancel {
+  font-size: 12px; color: var(--fg-muted);
+  background: none; border: none; cursor: pointer;
+  font-family: 'Figtree', sans-serif; padding: 4px 6px;
+}
+.pop-cancel:hover { color: var(--fg); }
+.pop-confirm {
+  padding: 6px 14px; background: var(--success);
+  color: #fff; border: none; border-radius: 6px;
+  font-size: 12px; font-family: 'Figtree', sans-serif; font-weight: 600;
+  cursor: pointer; transition: background 150ms;
+}
+.pop-confirm:hover { background: #00a85e; }
+
+/* ── Charts ── */
+.charts-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.chart-card {
+  position: relative; background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; padding-left: 2px;
+}
+.chart-card::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--ai-grad);
+}
+.chart-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px 8px 12px;
+}
+.chart-head-title {
+  font-size: 13px; font-weight: 600; color: var(--fg);
+  display: flex; align-items: center; gap: 6px;
+}
+.chart-ai-label { font-size: 11px; font-weight: 400; color: var(--fg-muted); }
+.chart-ts { font-size: 11px; color: var(--fg-muted); }
+.chart-body { padding: 0 14px 16px 12px; }
+.chart-svg { width: 100%; display: block; }
+
+/* ── Thread ── */
+#thread { margin-bottom: 8px; }
+.user-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.user-bubble {
+  background: var(--primary); color: #fff;
+  padding: 8px 14px; border-radius: 12px 12px 2px 12px;
+  font-size: 13px; max-width: 400px; line-height: 20px;
+}
+.ai-response {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 14px;
+  font-size: 13px; line-height: 20px; color: var(--fg);
+  margin-bottom: 16px;
+}
+.ai-resp-label {
+  font-size: 11px; font-weight: 600; color: var(--fg-muted);
+  display: flex; align-items: center; gap: 4px; margin-bottom: 6px;
+}
+.ai-resp-context {
+  font-size: 11px; font-style: italic; color: var(--fg-muted);
+  margin-bottom: 8px;
+}
+.ai-resp-body p + p { margin-top: 7px; }
+.ai-resp-body ol { margin: 7px 0 0 16px; line-height: 22px; }
+.ai-resp-body ul { margin: 6px 0 0 16px; line-height: 22px; }
+
+/* Typing */
+@keyframes bounce { 0%,80%,100%{transform:translateY(0);opacity:.4} 40%{transform:translateY(-4px);opacity:1} }
+.dots { display: inline-flex; gap: 3px; padding: 2px 0; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--fg-muted); animation: bounce 1.2s infinite; }
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+
+/* ── Steering bar ── */
+.steering {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 10px max(24px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+  z-index: 10;
+}
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip {
+  padding: 4px 11px; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px;
+  font-family: 'Figtree', sans-serif; font-weight: 500;
+  color: var(--fg-muted); background: var(--bg); cursor: pointer;
+  transition: border-color 150ms, color 150ms, background 150ms;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); background: rgba(0,115,234,.05); }
+.steer-row { display: flex; gap: 8px; align-items: flex-end; }
+.steer-input {
+  flex: 1; padding: 9px 14px;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--bg-surface); color: var(--fg);
+  font-family: 'Figtree', sans-serif; font-size: 14px; font-style: italic;
+  outline: none; resize: none; min-height: 40px; max-height: 100px;
+  overflow-y: auto; transition: border-color 150ms, background 150ms;
+  line-height: 20px;
+}
+.steer-input:focus { border-color: var(--primary); background: var(--bg); font-style: normal; }
+.steer-input::placeholder { color: var(--fg-muted); }
+.send-btn {
+  width: 38px; height: 38px; border-radius: var(--r);
+  background: var(--primary); color: #fff; border: none;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 150ms;
+}
+.send-btn:hover { background: #0062c5; }
+.send-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .report-title { font-size: 16px; }
+  .kpi-num { font-size: 28px !important; }
+  .metric-row { gap: 14px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══════════════════════
+     VIEW: REPORT
+════════════════════════════ -->
+<div id="vr" class="view active">
+  <nav class="navbar">
+    <div class="brand"><div class="brand-dot"></div>LEADS</div>
+    <div class="sep"></div>
+    <div class="nav-links">
+      <button class="nav-link">Campaigns</button>
+      <button class="nav-link active">Reports</button>
+      <button class="nav-link">Analytics</button>
+      <button class="nav-link">Settings</button>
+    </div>
+    <div class="avatar">JD</div>
+  </nav>
+
+  <div class="report-scroll">
+    <div class="report-header">
+      <div>
+        <div class="report-title">Campaign Performance — Nov 25</div>
+        <div class="report-meta">Nov 1 – Nov 25, 2024 · Last refreshed 14:38</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn">Export</button>
+        <button class="btn btn-primary">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="btn">▾ Nov 1–25</button>
+      <button class="btn">▾ Group: Placement</button>
+      <button class="btn">▾ Metrics: All</button>
+    </div>
+
+    <div class="ai-banner">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5l1.4 4.2H14l-3.6 2.6 1.38 4.2L8.5 10.2 5.22 12.5l1.38-4.2L3 5.7h4.1L8.5 1.5z" fill="url(#bg1)"/><defs><linearGradient id="bg1" x1="3" y1="1.5" x2="14" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+      AI detected <strong>2 anomalies</strong> in this report with 90%+ confidence
+      <div class="ai-banner-pill">2 anomalies</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead>
+          <tr>
+            <th style="min-width:210px">Placement</th>
+            <th>Impressions</th>
+            <th>CTR</th>
+            <th>eCPM</th>
+            <th>Revenue</th>
+            <th style="width:1%"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="pl-cell"><span class="pl-name">Footer — All Pages</span></div></td>
+            <td>1,842,000</td><td>1.2%</td><td>$2.80</td><td>$5,158</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div class="pl-cell"><span class="pl-name">Sidebar — Article</span></div></td>
+            <td>3,210,000</td><td>1.8%</td><td>$3.10</td><td>$9,951</td>
+            <td></td>
+          </tr>
+
+          <!-- ANOMALY: CTR spike -->
+          <tr class="arow">
+            <td>
+              <div class="pl-cell">
+                <div class="spark" title="AI: anomaly detected">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.1 3.6H11L8.25 7l1.1 3.5L6.5 8.8l-2.85 1.7L4.75 7 2 4.6h3.4L6.5 1z" fill="url(#s1)"/><defs><linearGradient id="s1" x1="2" y1="1" x2="11" y2="12"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+                </div>
+                <span class="pl-name">Homepage — Hero</span>
+              </div>
+            </td>
+            <td>2,400,000</td>
+            <td><span class="anom-val anom-warn">4.8%</span></td>
+            <td>$3.20</td>
+            <td>$7,680</td>
+            <td class="action-cell">
+              <button class="inv-btn" onclick="openInv('ctr')">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 3.5v2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="5.5" cy="7.8" r=".6" fill="currentColor"/></svg>
+                Investigate
+              </button>
+            </td>
+          </tr>
+
+          <!-- ANOMALY: eCPM drop -->
+          <tr class="arow">
+            <td>
+              <div class="pl-cell">
+                <div class="spark" title="AI: anomaly detected">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1l1.1 3.6H11L8.25 7l1.1 3.5L6.5 8.8l-2.85 1.7L4.75 7 2 4.6h3.4L6.5 1z" fill="url(#s2)"/><defs><linearGradient id="s2" x1="2" y1="1" x2="11" y2="12"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+                </div>
+                <span class="pl-name">Mobile Web — Interstitial</span>
+              </div>
+            </td>
+            <td>890,000</td>
+            <td>2.1%</td>
+            <td><span class="anom-val anom-danger">$1.40</span></td>
+            <td>$1,246</td>
+            <td class="action-cell">
+              <button class="inv-btn" onclick="openInv('ecpm')">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 3.5v2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="5.5" cy="7.8" r=".6" fill="currentColor"/></svg>
+                Investigate
+              </button>
+            </td>
+          </tr>
+
+          <tr>
+            <td><div class="pl-cell"><span class="pl-name">Video Pre-roll</span></div></td>
+            <td>640,000</td><td>3.4%</td><td>$8.90</td><td>$5,696</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════
+     VIEW: INVESTIGATION
+════════════════════════════ -->
+<div id="vi" class="view">
+  <nav class="navbar">
+    <div class="brand"><div class="brand-dot"></div>LEADS</div>
+    <div class="sep"></div>
+    <div class="nav-links">
+      <button class="nav-link">Campaigns</button>
+      <button class="nav-link active">Reports</button>
+      <button class="nav-link">Analytics</button>
+      <button class="nav-link">Settings</button>
+    </div>
+    <div class="avatar">JD</div>
+  </nav>
+
+  <div class="tabbar">
+    <button class="tab" onclick="closeInv()">Campaign Performance — Nov 25</button>
+    <button class="tab active-tab">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1.05 3.1H10L7.5 6.0l1 3-2.5-1.7L3.5 9l1-3L2 4.1h2.95L6 1z" fill="url(#tabi)"/><defs><linearGradient id="tabi" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+      Investigation
+    </button>
+  </div>
+
+  <div class="inv-wrap">
+    <div class="inv-scroll" id="inv-scroll">
+      <div class="inv-content">
+
+        <!-- AnomalyHeader -->
+        <div class="anom-header">
+          <div class="anom-title" id="inv-title">CTR Spike — Homepage Hero</div>
+          <div class="metric-row">
+            <div class="kpi">
+              <div class="kpi-label" id="inv-metric-label">CTR</div>
+              <div style="display:flex;align-items:flex-end;gap:10px">
+                <div class="kpi-num warn" id="inv-num">4.8%</div>
+                <div class="kpi-delta warn" id="inv-delta">↑ +3.0pp vs. 30-day avg</div>
+              </div>
+            </div>
+            <div class="kpi kpi-secondary">
+              <div class="kpi-label">Impressions</div>
+              <div class="kpi-num" id="inv-impr">2.4M</div>
+            </div>
+            <div class="kpi kpi-secondary">
+              <div class="kpi-label">Revenue</div>
+              <div class="kpi-num" id="inv-rev">$7,680</div>
+            </div>
+          </div>
+          <div class="anom-tags">
+            <span class="atag" id="inv-date">Nov 25, 2024</span>
+            <span class="atag" id="inv-placement">Homepage — Hero</span>
+            <span class="atag" id="inv-conf">94% confidence</span>
+          </div>
+        </div>
+
+        <!-- EvidenceSnapshot -->
+        <div class="evidence" id="evidence">
+          <div class="evidence-head" onclick="toggleEvidence()">
+            <div class="evidence-hl">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="8.5" rx="1.3" stroke="var(--fg-muted)" stroke-width="1.2"/><path d="M1 5h10" stroke="var(--fg-muted)" stroke-width="1.2"/><path d="M4 2V1" stroke="var(--fg-muted)" stroke-width="1.2" stroke-linecap="round"/><path d="M8 2V1" stroke="var(--fg-muted)" stroke-width="1.2" stroke-linecap="round"/></svg>
+              Context Data
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="ev-ts">Captured Nov 25, 14:32</span>
+              <svg class="ev-chevron" width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2.5 4l3 3 3-3" stroke="var(--fg-muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="ev-table-wrap" id="ev-body">
+            <table class="ev-table">
+              <thead>
+                <tr><th>Placement</th><th>Date</th><th>Impressions</th><th>CTR</th><th>eCPM</th></tr>
+              </thead>
+              <tbody id="ev-rows"></tbody>
+            </table>
+          </div>
+          <div class="ev-collapsed" onclick="toggleEvidence()">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2.5 7l3-3 3 3" stroke="var(--fg-muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Context captured Nov 25 · tap to expand
+          </div>
+        </div>
+
+        <!-- AI Summary -->
+        <div class="ai-summary">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="flex-shrink:0;margin-top:1px"><path d="M7.5 1l1.4 4.2H13l-3.6 2.6 1.38 4.2L7.5 9.7 4.22 12l1.38-4.2L2 5.2h4.1L7.5 1z" fill="url(#asum)"/><defs><linearGradient id="asum" x1="2" y1="1" x2="13" y2="12"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+          <div class="ai-summary-text" id="ai-sum-text">
+            CTR on Homepage Hero spiked to <strong>4.8%</strong> on Nov 24–25, 2.7× above its 30-day average of 1.8%, driven primarily by mobile traffic and a single high-performing creative.
+            <a class="based-on" href="javascript:void(0)">↗ Based on 3 data points</a>
+          </div>
+        </div>
+
+        <!-- Insight Cards -->
+        <div class="sec-label">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1 3h3l-2.4 1.7.9 2.8L6 7l-2.5 1.5.9-2.8L2 4h3L6 1z" fill="url(#sl1)"/><defs><linearGradient id="sl1" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+          AI Insights
+        </div>
+        <div class="cards-stack">
+
+          <div class="ai-card" id="c1">
+            <div class="card-head">
+              <div class="card-head-left">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1 3h3l-2.4 1.7.9 2.8L6 7l-2.5 1.5.9-2.8L2 4h3L6 1z" fill="url(#ci1)"/><defs><linearGradient id="ci1" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+                <span class="card-label">Device Breakdown</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <div class="verified-badge">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 2.5 5-5" stroke="#00c875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified
+                </div>
+                <button class="verify-btn" onclick="openPop('c1',event)" aria-label="Verify this insight">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verify
+                </button>
+              </div>
+            </div>
+            <div class="card-body"><strong>78% of clicks originated from mobile</strong>, compared to a 30-day average of 61% mobile share on this placement. Desktop accounted for only 18% of clicks despite delivering 42% of impressions.</div>
+            <div class="card-footnote" id="c1-fn"></div>
+          </div>
+
+          <div class="ai-card" id="c2">
+            <div class="card-head">
+              <div class="card-head-left">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1 3h3l-2.4 1.7.9 2.8L6 7l-2.5 1.5.9-2.8L2 4h3L6 1z" fill="url(#ci2)"/><defs><linearGradient id="ci2" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+                <span class="card-label">Creative Performance</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <div class="verified-badge">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 2.5 5-5" stroke="#00c875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified
+                </div>
+                <button class="verify-btn" onclick="openPop('c2',event)" aria-label="Verify this insight">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verify
+                </button>
+              </div>
+            </div>
+            <div class="card-body">Creative <strong>CR-2041 generated 2.3× the CTR</strong> of all other active creatives in this placement (8.1% vs. 3.5% avg). It was promoted to highest rotation weight on Nov 23, three days into an A/B test.</div>
+            <div class="card-footnote" id="c2-fn"></div>
+          </div>
+
+          <div class="ai-card" id="c3">
+            <div class="card-head">
+              <div class="card-head-left">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1 3h3l-2.4 1.7.9 2.8L6 7l-2.5 1.5.9-2.8L2 4h3L6 1z" fill="url(#ci3)"/><defs><linearGradient id="ci3" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+                <span class="card-label">Traffic Source Shift</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <div class="verified-badge">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 2.5 5-5" stroke="#00c875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified
+                </div>
+                <button class="verify-btn" onclick="openPop('c3',event)" aria-label="Verify this insight">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verify
+                </button>
+              </div>
+            </div>
+            <div class="card-body">Social referral traffic to the homepage <strong>increased 3.1× on Nov 24–25</strong>, correlated with a trending topic. Social-sourced visitors historically show 2.4× higher ad engagement on this placement.</div>
+            <div class="card-footnote" id="c3-fn"></div>
+          </div>
+
+        </div>
+
+        <!-- Charts -->
+        <div class="sec-label">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1 3h3l-2.4 1.7.9 2.8L6 7l-2.5 1.5.9-2.8L2 4h3L6 1z" fill="url(#sl2)"/><defs><linearGradient id="sl2" x1="2" y1="1" x2="10" y2="11"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+          AI-Generated Views
+        </div>
+        <div class="charts-stack">
+
+          <!-- Bar chart: CTR by Device -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div class="chart-head-title">
+                CTR by Device Type
+                <span class="chart-ai-label">· AI-suggested view</span>
+              </div>
+              <span class="chart-ts">Nov 25</span>
+            </div>
+            <div class="chart-body">
+              <!-- Scale: y=20→10%, y=145→0%, 1%=12.5px. Bar x-positions centered in thirds of 580px width -->
+              <svg class="chart-svg" viewBox="0 0 580 160" height="160" aria-label="CTR by device: Mobile 8.1%, Desktop 2.4%, Tablet 3.1%">
+                <defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0073ea"/><stop offset="1" stop-color="#0073ea" stop-opacity=".75"/></linearGradient></defs>
+                <!-- Y gridlines & labels -->
+                <line x1="38" y1="20" x2="570" y2="20" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="51" x2="570" y2="51" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="82" x2="570" y2="82" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="114" x2="570" y2="114" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="145" x2="570" y2="145" stroke="var(--border)" stroke-width=".8"/>
+                <text x="34" y="23" text-anchor="end" font-size="10" fill="var(--fg-muted)">10%</text>
+                <text x="34" y="54" text-anchor="end" font-size="10" fill="var(--fg-muted)">7.5%</text>
+                <text x="34" y="85" text-anchor="end" font-size="10" fill="var(--fg-muted)">5%</text>
+                <text x="34" y="117" text-anchor="end" font-size="10" fill="var(--fg-muted)">2.5%</text>
+                <text x="34" y="148" text-anchor="end" font-size="10" fill="var(--fg-muted)">0%</text>
+                <!-- Mobile bar: 8.1% → height=101, top=44 -->
+                <rect x="70" y="44" width="110" height="101" rx="4" fill="url(#barGrad)"/>
+                <text x="125" y="39" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">8.1%</text>
+                <text x="125" y="157" text-anchor="middle" font-size="11" fill="var(--fg-muted)">Mobile</text>
+                <!-- Desktop bar: 2.4% → height=30, top=115 -->
+                <rect x="240" y="115" width="110" height="30" rx="4" fill="var(--border)" opacity=".8"/>
+                <text x="295" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">2.4%</text>
+                <text x="295" y="157" text-anchor="middle" font-size="11" fill="var(--fg-muted)">Desktop</text>
+                <!-- Tablet bar: 3.1% → height=39, top=106 -->
+                <rect x="410" y="106" width="110" height="39" rx="4" fill="var(--border)" opacity=".6"/>
+                <text x="465" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">3.1%</text>
+                <text x="465" y="157" text-anchor="middle" font-size="11" fill="var(--fg-muted)">Tablet</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Line chart: 30-day CTR trend -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <div class="chart-head-title">
+                CTR — 30-Day Trend
+                <span class="chart-ai-label">· AI-suggested view</span>
+              </div>
+              <span class="chart-ts">Oct 26 – Nov 25</span>
+            </div>
+            <div class="chart-body">
+              <!-- Scale: y=20→6%, y=145→0%, 1%=20.8px. 30 points, x from 45 to 565, step≈18px. Avg 1.8%→y≈107 -->
+              <svg class="chart-svg" viewBox="0 0 580 162" height="162" aria-label="30-day CTR trend for Homepage Hero placement, ending at 4.8% on Nov 25">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0073ea" stop-opacity=".14"/>
+                    <stop offset="100%" stop-color="#0073ea" stop-opacity=".01"/>
+                  </linearGradient>
+                </defs>
+                <line x1="38" y1="20" x2="570" y2="20" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="72" x2="570" y2="72" stroke="var(--border)" stroke-width=".8"/>
+                <line x1="38" y1="145" x2="570" y2="145" stroke="var(--border)" stroke-width=".8"/>
+                <text x="34" y="23" text-anchor="end" font-size="10" fill="var(--fg-muted)">6%</text>
+                <text x="34" y="75" text-anchor="end" font-size="10" fill="var(--fg-muted)">3%</text>
+                <text x="34" y="148" text-anchor="end" font-size="10" fill="var(--fg-muted)">0%</text>
+                <!-- Area + line: flat ~1.8% (y≈107) for 25 days, then ramp Nov 23→25 -->
+                <path d="M45,107 L63,105 L81,109 L99,106 L117,110 L135,107 L153,108 L171,105 L189,109 L207,106 L225,108 L243,107 L261,105 L279,109 L297,106 L315,108 L333,107 L351,105 L369,109 L387,107 L405,108 L423,105 L441,99 L459,89 L477,76 L495,65 L513,56 L531,48 L549,42 L567,37 L567,145 L45,145 Z" fill="url(#areaFill)"/>
+                <path d="M45,107 L63,105 L81,109 L99,106 L117,110 L135,107 L153,108 L171,105 L189,109 L207,106 L225,108 L243,107 L261,105 L279,109 L297,106 L315,108 L333,107 L351,105 L369,109 L387,107 L405,108 L423,105 L441,99 L459,89 L477,76 L495,65 L513,56 L531,48 L549,42 L567,37" fill="none" stroke="#0073ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Avg line -->
+                <line x1="38" y1="107" x2="570" y2="107" stroke="var(--warning)" stroke-width="1" stroke-dasharray="4,3"/>
+                <text x="568" y="103" text-anchor="end" font-size="9" fill="var(--warning)" font-weight="600">avg 1.8%</text>
+                <!-- Endpoint -->
+                <circle cx="567" cy="37" r="4.5" fill="#0073ea"/>
+                <text x="567" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fg)">4.8%</text>
+                <!-- X labels -->
+                <text x="45" y="158" text-anchor="middle" font-size="10" fill="var(--fg-muted)">Oct 26</text>
+                <text x="306" y="158" text-anchor="middle" font-size="10" fill="var(--fg-muted)">Nov 10</text>
+                <text x="567" y="158" text-anchor="middle" font-size="10" fill="var(--fg-muted)">Nov 25</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Thread (grows upward) -->
+        <div id="thread"></div>
+
+      </div><!-- /inv-content -->
+    </div><!-- /inv-scroll -->
+
+    <!-- Steering bar -->
+    <div class="steering">
+      <div class="chips" id="chips">
+        <button class="chip" onclick="chip('Break down by creative')">Break down by creative</button>
+        <button class="chip" onclick="chip('Compare to last week')">Compare to last week</button>
+        <button class="chip" onclick="chip('Show traffic sources')">Show traffic sources</button>
+        <button class="chip" onclick="chip('What drove the spike?')">What drove the spike?</button>
+      </div>
+      <div class="steer-row">
+        <textarea id="si" class="steer-input" rows="1"
+          placeholder="Dig deeper… e.g. 'show me by creative' or 'compare last 14 days'"
+          onkeydown="handleKey(event)" oninput="resize(this)"></textarea>
+        <button class="send-btn" id="sbtn" onclick="send()" title="Send">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5l11-5.5-4.5 5.5 4.5 5.5-11-5.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div><!-- /inv-wrap -->
+</div><!-- /vi -->
+
+</div><!-- /app -->
+
+<!-- Verify popover overlay -->
+<div class="overlay" id="overlay" onclick="closePop(event)">
+  <div class="popover" id="popover">
+    <div class="pop-title">Confirm Verification</div>
+    <label class="pop-label" for="pnote">What did you verify this against? <span style="font-weight:400;color:var(--fg-muted)">(optional)</span></label>
+    <textarea id="pnote" class="pop-textarea" placeholder="e.g. Checked against GA4 device report for Nov 24–25…"></textarea>
+    <div class="pop-actions">
+      <button class="pop-cancel" onclick="closePop()">Cancel</button>
+      <button class="pop-confirm" onclick="confirm()">Confirm verification</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data configs per anomaly type ──
+const configs = {
+  ctr: {
+    title: 'CTR Spike — Homepage Hero',
+    metricLabel: 'CTR', num: '4.8%', numCls: 'warn',
+    delta: '↑ +3.0pp vs. 30-day avg', deltaCls: 'warn',
+    impr: '2.4M', rev: '$7,680',
+    date: 'Nov 25, 2024', placement: 'Homepage — Hero', conf: '94% confidence',
+    summary: 'CTR on Homepage Hero spiked to <strong>4.8%</strong> on Nov 24–25, 2.7× above its 30-day average of 1.8%, driven primarily by mobile traffic and a single high-performing creative.',
+    evRows: [
+      ['Homepage — Hero','Nov 25','2,400,000','4.8%','$3.20',true],
+      ['Homepage — Hero','Nov 24','2,180,000','4.2%','$3.15',true],
+      ['Homepage — Hero (30-day avg)','Oct 26 – Nov 24','2,050,000','1.8%','$2.95',false],
+    ],
+    chips: ['Break down by creative','Compare to last week','Show traffic sources','What drove the spike?']
+  },
+  ecpm: {
+    title: 'eCPM Drop — Mobile Web Interstitial',
+    metricLabel: 'eCPM', num: '$1.40', numCls: 'danger',
+    delta: '↓ −56% vs. 30-day avg', deltaCls: 'danger',
+    impr: '890K', rev: '$1,246',
+    date: 'Nov 25, 2024', placement: 'Mobile Web — Interstitial', conf: '91% confidence',
+    summary: 'eCPM on Mobile Web Interstitial dropped to <strong>$1.40</strong> on Nov 25, 56% below its 30-day average of $3.20, with no corresponding drop in impressions or CTR.',
+    evRows: [
+      ['Mobile Web — Interstitial','Nov 25','890,000','2.1%','$1.40',true],
+      ['Mobile Web — Interstitial','Nov 24','874,000','2.0%','$3.15',false],
+      ['Mobile Web — Interstitial (30-day avg)','Oct 26 – Nov 24','860,000','1.9%','$3.20',false],
+    ],
+    chips: ['Check floor price changes','Compare demand partners','Inspect bid density','Is this a data issue?']
+  }
+};
+
+let activeCard = null;
+let isTyping = false;
+let currentConfig = null;
+
+// ── Open investigation ──
+function openInv(type) {
+  currentConfig = configs[type];
+  const c = currentConfig;
+
+  // Reset thread & verified state
+  document.getElementById('thread').innerHTML = '';
+  document.querySelectorAll('.ai-card').forEach(el => el.classList.remove('verified'));
+  document.querySelectorAll('.card-footnote').forEach(el => { el.innerHTML = ''; });
+
+  // Update header
+  document.getElementById('inv-title').textContent = c.title;
+  document.getElementById('inv-metric-label').textContent = c.metricLabel;
+  const numEl = document.getElementById('inv-num');
+  numEl.textContent = c.num;
+  numEl.className = 'kpi-num ' + c.numCls;
+  const deltaEl = document.getElementById('inv-delta');
+  deltaEl.textContent = c.delta;
+  deltaEl.className = 'kpi-delta ' + c.deltaCls;
+  document.getElementById('inv-impr').textContent = c.impr;
+  document.getElementById('inv-rev').textContent = c.rev;
+  document.getElementById('inv-date').textContent = c.date;
+  document.getElementById('inv-placement').textContent = c.placement;
+  document.getElementById('inv-conf').textContent = c.conf;
+  document.getElementById('ai-sum-text').innerHTML = c.summary + ' <a class="based-on" href="javascript:void(0)">↗ Based on 3 data points</a>';
+
+  // Update evidence rows
+  const tbody = document.getElementById('ev-rows');
+  tbody.innerHTML = c.evRows.map(r => `
+    <tr>
+      <td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>
+      <td class="${r[5] ? 'ev-cell-anom' : ''}">${r[3]}</td>
+      <td>${r[4]}</td>
+    </tr>`).join('');
+
+  // Reset evidence to expanded
+  document.getElementById('evidence').classList.remove('collapsed');
+  document.querySelector('.ev-chevron').style.transform = 'rotate(0deg)';
+
+  // Update chips
+  const chipsEl = document.getElementById('chips');
+  chipsEl.innerHTML = c.chips.map(t => `<button class="chip" onclick="chip('${t}')">${t}</button>`).join('');
+
+  // Switch view
+  document.getElementById('vr').classList.remove('active');
+  document.getElementById('vi').classList.add('active');
+  document.getElementById('inv-scroll').scrollTop = 0;
+}
+
+function closeInv() {
+  document.getElementById('vr').classList.add('active');
+  document.getElementById('vi').classList.remove('active');
+}
+
+// ── Evidence toggle ──
+function toggleEvidence() {
+  const ev = document.getElementById('evidence');
+  const ch = document.querySelector('.ev-chevron');
+  ev.classList.toggle('collapsed');
+  ch.style.transform = ev.classList.contains('collapsed') ? 'rotate(-90deg)' : 'rotate(0deg)';
+}
+
+// ── Verify popover ──
+function openPop(cardId, evt) {
+  evt.stopPropagation();
+  activeCard = cardId;
+  const pop = document.getElementById('popover');
+  const overlay = document.getElementById('overlay');
+  const btn = evt.currentTarget;
+  const r = btn.getBoundingClientRect();
+
+  overlay.classList.add('open');
+  document.getElementById('pnote').value = '';
+
+  let top = r.bottom + 8;
+  let left = Math.max(16, Math.min(r.left, window.innerWidth - 300));
+  if (top + 190 > window.innerHeight) top = r.top - 198;
+  pop.style.top = top + 'px';
+  pop.style.left = left + 'px';
+
+  setTimeout(() => document.getElementById('pnote').focus(), 60);
+}
+
+function closePop(evt) {
+  if (evt && evt.target !== document.getElementById('overlay')) return;
+  document.getElementById('overlay').classList.remove('open');
+  activeCard = null;
+}
+
+function confirm() {
+  if (!activeCard) return;
+  const note = document.getElementById('pnote').value.trim();
+  const card = document.getElementById(activeCard);
+  card.classList.add('verified');
+
+  const now = new Date();
+  const ts = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const fn = document.getElementById(activeCard + '-fn');
+  fn.innerHTML = `<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l3 2.5 5-4.5" stroke="#00c875" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified by you, Nov 25, ${ts}${note ? ` — "${note}"` : ''}`;
+
+  document.getElementById('overlay').classList.remove('open');
+  activeCard = null;
+}
+
+// ── Steering ──
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+}
+
+function resize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function chip(text) {
+  document.getElementById('si').value = text;
+  send();
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function send() {
+  const si = document.getElementById('si');
+  const q = si.value.trim();
+  if (!q || isTyping) return;
+  si.value = ''; si.style.height = 'auto';
+  isTyping = true;
+
+  const thread = document.getElementById('thread');
+
+  const userDiv = document.createElement('div');
+  userDiv.className = 'user-row';
+  userDiv.innerHTML = `<div class="user-bubble">${esc(q)}</div>`;
+  thread.appendChild(userDiv);
+
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'ai-response'; typingDiv.id = 'typing';
+  typingDiv.innerHTML = `<div class="ai-resp-label">
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1l.9 2.7H9l-2.1 1.5.8 2.6-2.1-1.5-2.1 1.5.8-2.6L2 3.7h2.6L5.5 1z" fill="url(#tl)"/><defs><linearGradient id="tl" x1="2" y1="1" x2="9" y2="10"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+    AI Agent
+  </div><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  thread.appendChild(typingDiv);
+  scrollBottom();
+
+  const response = getResponse(q.toLowerCase());
+  setTimeout(() => {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+    isTyping = false;
+
+    const respDiv = document.createElement('div');
+    respDiv.className = 'ai-response';
+    respDiv.innerHTML = `<div class="ai-resp-label">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1l.9 2.7H9l-2.1 1.5.8 2.6-2.1-1.5-2.1 1.5.8-2.6L2 3.7h2.6L5.5 1z" fill="url(#tl2)"/><defs><linearGradient id="tl2" x1="2" y1="1" x2="9" y2="10"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>
+      AI Agent
+    </div><div class="ai-resp-context">In response to: "${esc(q)}"</div><div class="ai-resp-body">${response}</div>`;
+    thread.appendChild(respDiv);
+
+    // Refresh chips with contextual follow-ups
+    refreshChips(q.toLowerCase());
+    scrollBottom();
+  }, 1100 + Math.random() * 700);
+}
+
+function scrollBottom() {
+  const sc = document.getElementById('inv-scroll');
+  setTimeout(() => sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' }), 60);
+}
+
+function refreshChips(q) {
+  const nextChips = q.includes('creative') ? ['Show creative rotation history','Which creative runs next?','Export CR-2041 stats']
+    : q.includes('week') ? ['Show month-over-month','Forecast next week','Export comparison']
+    : q.includes('traffic') ? ['Break down by source','Show social trend','Which pages drove it?']
+    : ['Summarize for client','Draft email','Export this investigation'];
+  document.getElementById('chips').innerHTML = nextChips.map(t => `<button class="chip" onclick="chip('${t}')">${t}</button>`).join('');
+}
+
+function getResponse(q) {
+  if (q.includes('creative') || q.includes('cr-')) return `<p><strong>Creative CR-2041 is the primary driver.</strong> This 300×250 animated banner achieved an 8.1% CTR on mobile — 2.3× the slot average. It was promoted to highest rotation weight on Nov 23, 48 hours into an A/B test after outperforming the control.</p><p>The other 3 active creatives averaged 3.5% CTR on the same days. CR-2041 accounted for 61% of total clicks while receiving only 44% of impressions.</p>`;
+  if (q.includes('week') || q.includes('compar')) return `<p><strong>Compared to Nov 18–24:</strong></p><ul><li>CTR: 4.8% vs. 1.9% last week (+2.9pp)</li><li>Impressions: 2.4M vs. 2.2M (+9%)</li><li>Revenue: $7,680 vs. $6,468 (+19%)</li></ul><p>The step-change started Nov 23 and has held for three consecutive days. Prior week was within normal range (1.6–2.1%).</p>`;
+  if (q.includes('traffic') || q.includes('source')) return `<p><strong>Social referral increased 3.1× on Nov 24–25.</strong> Traffic breakdown on Nov 25: Social 38% (up from typical 12%), Direct 28%, Organic search 22%, Other 12%.</p><p>Social-sourced visitors on this placement historically show 2.4× higher CTR versus organic. The trending topic drove high mobile-first engagement with the homepage hero area.</p>`;
+  if (q.includes('spike') || q.includes('drove') || q.includes('why') || q.includes('cause')) return `<p>Three factors converged on Nov 23–25:</p><ol><li><strong>Creative rotation change</strong> — CR-2041 (high-performer) moved to highest weight Nov 23</li><li><strong>Mobile-dominant traffic</strong> — 78% mobile share vs. 61% typical; mobile CTR on this slot is structurally higher</li><li><strong>Social traffic surge</strong> — 3× social referral from trending topic, bringing highly engaged visitors</li></ol><p>All three overlap on Nov 24–25. This is a real and explainable performance event, not a tracking artifact.</p>`;
+  if (q.includes('floor') || q.includes('bid') || q.includes('demand')) return `<p><strong>Floor price analysis:</strong> No floor price changes were logged for this placement on Nov 24–25. The eCPM drop correlates with a 44% reduction in bid density from Demand Partner B, which went from 2.8 bids/auction to 1.6 on Nov 25.</p><p>Demand Partner B accounts for 38% of filled inventory on this placement. Their reduced participation lowered clearing prices without affecting fill rate.</p>`;
+  if (q.includes('summarize') || q.includes('draft') || q.includes('email')) return `<p><strong>Summary for client:</strong></p><p>Homepage Hero showed exceptional CTR performance on Nov 24–25 (4.8%, vs. 1.8% avg). The spike is explained by: (1) top-performing creative CR-2041 at max rotation, (2) a social traffic surge from trending content, and (3) structurally higher mobile engagement. This is positive performance, not a data quality issue. No action needed unless rotation changes are desired.</p>`;
+  return `<p>Looking at the data for <strong>${currentConfig?.placement || 'this placement'}</strong> on Nov 25. The primary factors already identified are mobile traffic concentration (78%), Creative CR-2041 (8.1% CTR), and social referral surge (3.1×).</p><p>Is there a specific dimension you'd like to explore — by time range, creative, device, or traffic source?</p>`;
+}
+</script>
+</body>
+</html>
