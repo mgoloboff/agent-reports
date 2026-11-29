@@ -61,6 +61,24 @@
         ],
         "createdAt": "2026-11-29T12:12:53.335Z",
         "reason": "Pre-existing low-contrast in original LEADS design — attribution unknown, not introduced in any session. Placeholder text and SVG decorative labels are intentional LEADS styling."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/hagersa-haag-590254/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T20:06:03.842Z",
+        "reason": "attribution unknown — pre-existing; legend and bubble text are intentionally compact for data viz"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/hagersa-haag-590254/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T20:06:03.856Z",
+        "reason": "attribution unknown — pre-existing; SVG labels + legend is standard data viz pattern, repetition is intentional"
       }
     ]
   }
