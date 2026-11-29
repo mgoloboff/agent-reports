@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Table Report</title>
+<title>Investigation Report</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -696,7 +696,18 @@
   .rel-node-bg { fill: #fff; stroke: #e2e5e9; stroke-width: 1; transition: stroke 0.2s; }
   .rel-node:hover .rel-node-bg { stroke: #c7d2fe; }
   .rel-node.active .rel-node-bg { stroke: #6366f1; stroke-width: 2; }
-  .rel-node.dimmed { opacity: 0.3; transition: opacity 0.3s; }
+  .rel-node { transition: opacity 0.3s; }
+  .rel-node-bg { transition: fill 0.25s, stroke 0.25s; }
+  .rel-node-label, .rel-node-sub, .rel-node-kind, .rel-health-text { transition: fill 0.25s; }
+  circle.rel-health-ok, circle.rel-health-warning, circle.rel-health-critical { transition: fill 0.25s; }
+  .rel-node.dimmed .rel-node-bg { fill: #f4f5f7; stroke: #e4e6e9; }
+  .rel-node.dimmed .rel-node-label { fill: #c4c8d0; }
+  .rel-node.dimmed .rel-node-sub { fill: #d0d3da; }
+  .rel-node.dimmed .rel-node-kind { fill: #d0d3da; }
+  .rel-node.dimmed circle.rel-health-ok,
+  .rel-node.dimmed circle.rel-health-warning,
+  .rel-node.dimmed circle.rel-health-critical { fill: #d4d7de; }
+  .rel-node.dimmed .rel-health-text { fill: #d4d7de; }
   .rel-node-label { font-size: 12.5px; font-weight: 600; fill: #1f2937; font-family: 'Figtree', system-ui, sans-serif; }
   .rel-node-sub { font-size: 10px; fill: #6b7280; font-family: 'Figtree', system-ui, sans-serif; }
   .rel-node-kind { font-size: 8.5px; fill: #9ca3af; font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 0.5px; }
@@ -704,8 +715,12 @@
   .rel-health-warning { fill: #d97706; }
   .rel-health-critical { fill: #dc2626; }
   .rel-health-text { font-size: 9px; font-weight: 500; font-family: 'Figtree', system-ui, sans-serif; }
-  .rel-edge { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
-  .rel-edge-label { font-size: 9px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; }
+  .rel-edge { fill: none; stroke: #94a3b8; stroke-width: 1.5; transition: stroke 0.25s, opacity 0.25s, stroke-width 0.25s; }
+  .rel-edge.dimmed { opacity: 0.1; }
+  .rel-edge.lit { stroke: #6366f1; stroke-width: 2.5; opacity: 1; }
+  .rel-edge-label { font-size: 9px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; transition: opacity 0.25s, fill 0.25s; }
+  .rel-edge-label.dimmed { opacity: 0.08; }
+  .rel-edge-label.lit { fill: #6366f1; font-weight: 600; opacity: 1; }
   .rel-detail {
     margin-top: 14px; padding-top: 14px;
     border-top: 1px solid rgba(0,0,0,0.06);
@@ -796,9 +811,9 @@
     <div class="nav-divider"></div>
     <!-- Breadcrumb in navbar -->
     <nav class="nav-breadcrumb" aria-label="breadcrumb">
-      <a class="nav-breadcrumb-item" href="/display-monetization.html">Investigation Report</a>
+      <a class="nav-breadcrumb-item" href="/display-monetization.html">Table Report</a>
       <span class="nav-breadcrumb-sep">›</span>
-      <span class="nav-breadcrumb-current">Table Report</span>
+      <span class="nav-breadcrumb-current">Investigation Report</span>
     </nav>
   </div>
 
@@ -897,22 +912,22 @@
           <div class="rel-title">Why Argentina CPM spiked this week</div>
           <div class="rel-desc">Causal analysis · Amazon DSP · Nov 18–24, 2026</div>
           <div class="rel-canvas">
-            <svg viewBox="0 0 740 300" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 740 300" xmlns="http://www.w3.org/2000/svg" onclick="if(event.target===this||event.target.tagName==='svg')relReset()">
               <defs>
                 <marker id="rel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
                 </marker>
               </defs>
               <!-- Edges (behind nodes) -->
-              <path class="rel-edge" style="animation-delay:0.2s" marker-end="url(#rel-arrow)" d="M200,72 C232,72 233,72 265,72"/>
-              <path class="rel-edge" style="animation-delay:0.3s" marker-end="url(#rel-arrow)" d="M200,222 C232,222 233,222 265,222"/>
-              <path class="rel-edge" style="animation-delay:0.5s" marker-end="url(#rel-arrow)" d="M450,72 C490,72 490,142 530,142"/>
-              <path class="rel-edge" style="animation-delay:0.6s" marker-end="url(#rel-arrow)" d="M450,222 C490,222 490,142 530,142"/>
+              <path class="rel-edge" data-from="competitor" data-to="supply" style="animation-delay:0.2s" marker-end="url(#rel-arrow)" d="M200,72 C232,72 233,72 265,72"/>
+              <path class="rel-edge" data-from="blackfriday" data-to="demand" style="animation-delay:0.3s" marker-end="url(#rel-arrow)" d="M200,222 C232,222 233,222 265,222"/>
+              <path class="rel-edge" data-from="supply" data-to="cpm" style="animation-delay:0.5s" marker-end="url(#rel-arrow)" d="M450,72 C490,72 490,142 530,142"/>
+              <path class="rel-edge" data-from="demand" data-to="cpm" style="animation-delay:0.6s" marker-end="url(#rel-arrow)" d="M450,222 C490,222 490,142 530,142"/>
               <!-- Edge labels -->
-              <text class="rel-edge-label rel-anim" style="animation-delay:0.4s" x="232" y="64">-$40K supply</text>
-              <text class="rel-edge-label rel-anim" style="animation-delay:0.5s" x="232" y="214">+18% seasonal</text>
-              <text class="rel-edge-label rel-anim" style="animation-delay:0.7s" x="472" y="98">-23% impr.</text>
-              <text class="rel-edge-label rel-anim" style="animation-delay:0.8s" x="472" y="192">+3 buyers</text>
+              <text class="rel-edge-label rel-anim" data-from="competitor" data-to="supply" style="animation-delay:0.4s" x="232" y="64">-$40K supply</text>
+              <text class="rel-edge-label rel-anim" data-from="blackfriday" data-to="demand" style="animation-delay:0.5s" x="232" y="214">+18% seasonal</text>
+              <text class="rel-edge-label rel-anim" data-from="supply" data-to="cpm" style="animation-delay:0.7s" x="472" y="98">-23% impr.</text>
+              <text class="rel-edge-label rel-anim" data-from="demand" data-to="cpm" style="animation-delay:0.8s" x="472" y="192">+3 buyers</text>
               <!-- Node 1: Competitor Exit -->
               <g class="rel-node rel-anim" style="animation-delay:0.1s" data-id="competitor" onclick="relSelect('competitor')">
                 <rect class="rel-node-bg" x="15" y="32" width="185" height="80" rx="10"/>
@@ -2230,12 +2245,45 @@ var REL_DATA = {
   }
 };
 
+var relActiveId = null;
+
+function relReset() {
+  relActiveId = null;
+  document.querySelectorAll('.rel-node').forEach(function(n) {
+    n.classList.remove('active', 'dimmed');
+  });
+  document.querySelectorAll('.rel-edge, .rel-edge-label').forEach(function(el) {
+    el.classList.remove('lit', 'dimmed');
+  });
+}
+
 function relSelect(id) {
   var d = REL_DATA[id]; if (!d) return;
+
+  // Toggle off if clicking the active node again
+  if (relActiveId === id) { relReset(); return; }
+  relActiveId = id;
+
+  // Build set of nodes directly connected to selected node
+  var connected = new Set([id]);
+  d.caused.forEach(function(c) { connected.add(c.id); });
+  d.causes.forEach(function(c) { connected.add(c.id); });
+
+  // Nodes: active = selected, normal = connected, dimmed = everything else
   document.querySelectorAll('.rel-node').forEach(function(n) {
-    n.classList.remove('active','dimmed');
-    if (n.getAttribute('data-id') !== id) n.classList.add('dimmed');
-    else n.classList.add('active');
+    var nid = n.getAttribute('data-id');
+    n.classList.remove('active', 'dimmed');
+    if (nid === id) n.classList.add('active');
+    else if (!connected.has(nid)) n.classList.add('dimmed');
+  });
+
+  // Edges: lit = touches selected node, dimmed = everything else
+  document.querySelectorAll('.rel-edge, .rel-edge-label').forEach(function(el) {
+    var from = el.getAttribute('data-from');
+    var to   = el.getAttribute('data-to');
+    el.classList.remove('lit', 'dimmed');
+    if (from === id || to === id) el.classList.add('lit');
+    else el.classList.add('dimmed');
   });
   document.getElementById('rel-det-name').textContent = d.name;
   document.getElementById('rel-det-meta').textContent = d.meta;
