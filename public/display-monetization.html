@@ -551,10 +551,10 @@
     .table-scroll {
       flex: 1;
       overflow: auto;
-      border-top: 1px solid #ccd6d9;
-      border-left: 1px solid #ccd6d9;
-      border-right: 1px solid #ccd6d9;
-      border-radius: 2px 2px 0 0;
+      border-top: 1px solid #D0D4E4;
+      border-left: 1px solid #D0D4E4;
+      border-right: 1px solid #D0D4E4;
+      border-radius: 8px 8px 0 0;
       margin: 0 24px;
     }
 
@@ -568,7 +568,7 @@
       background: #fff;
       border-bottom: 1px solid #e8eaed;
       height: 38px;
-      padding: 10px;
+      padding: 10px 24px;
       font-size: 12px;
       font-weight: 500;
       color: #6b7280;
@@ -579,7 +579,7 @@
       z-index: 1;
     }
 
-    tbody tr { border-bottom: 1px solid #f0f2f5; }
+    tbody tr { border-bottom: none; }
 
     tbody tr.total-row { background: #fff; }
     tbody tr.data-row  { background: #f8f9fb; }
@@ -587,8 +587,8 @@
     tbody tr:hover { background: #f0f6ff; }
 
     td {
-      height: 36px;
-      padding: 9px 10px;
+      height: 44px;
+      padding: 11px 24px;
       font-size: 12.5px;
       white-space: nowrap;
       vertical-align: middle;
@@ -596,10 +596,14 @@
 
     .td-label {
       font-weight: 600;
-      color: #111827;
+      color: #323338;
     }
 
-    .td-text { color: #111827; font-weight: 400; }
+    .td-text { color: #323338; font-weight: 400; }
+    .td-country { display: flex; align-items: center; gap: 6px; color: #323338; font-weight: 400; }
+    .td-country .flag { font-size: 15px; line-height: 1; flex-shrink: 0; }
+    .td-bidder { display: flex; align-items: center; gap: 7px; color: #323338; font-weight: 400; }
+    .bidder-logo { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; object-fit: contain; }
 
     .cell-metric {
       display: flex;
@@ -610,12 +614,17 @@
     .metric-value {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 3px;
       font-weight: 500;
+      flex: 1;
     }
 
-    .metric-value span { font-family: 'Inter', sans-serif; color: #111827; }
+    .metric-value span { font-family: 'Inter', sans-serif; color: #323338; }
 
+    .arrow-up, .arrow-down { display: inline-block; width: 11px; text-align: center; }
+    td:has(.cell-metric) { text-align: right; }
+    thead th:nth-child(n+4) { text-align: right; }
     .arrow-up   { color: #52c41a; font-size: 11px; font-weight: 500; }
     .arrow-down { color: #ff4d4f; font-size: 11px; font-weight: 500; }
 
@@ -628,11 +637,12 @@
       font-size: 11.5px;
       font-weight: 500;
       white-space: nowrap;
+      min-width: 62px;
     }
 
     .badge-green  { background: #f6ffed; color: #389e0d; }
     .badge-red    { background: #fff2f0; color: #cf1322; }
-    .badge-neutral{ color: #6b7280; }
+    .badge-neutral{ color: #676879; }
 
     /* ── Pagination ── */
     .pagination-bar {
@@ -1227,7 +1237,7 @@
             <thead>
               <tr>
                 <th style="min-width:110px">Winning Bidder</th>
-                <th style="min-width:110px">County</th>
+                <th style="min-width:120px">Country</th>
                 <th style="min-width:120px">Demand Owner</th>
                 <th style="min-width:150px">Sessions</th>
                 <th style="min-width:140px">New Session</th>
@@ -1304,8 +1314,8 @@
 
               <!-- Data Rows -->
               <tr class="data-row" data-investigate="agent-hardening.html">
-                <td class="td-text">Amazon</td>
-                <td class="td-text">Cook County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/amazon.png" alt="Amazon">Amazon</div></td>
+                <td><div class="td-country"><span class="flag">🇺🇸</span>United States</div></td>
                 <td class="td-text">Amazon DSP</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>24,850</span></div><div class="badge badge-green">(+9.13%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>9,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1318,8 +1328,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">minute</td>
-                <td class="td-text">Los Angeles</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
+                <td><div class="td-country"><span class="flag">🇦🇷</span>Argentina</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>8,760</span></div><div class="badge badge-neutral">(-0.53%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>15,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1332,8 +1342,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">minute</td>
-                <td class="td-text">Harris County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
+                <td><div class="td-country"><span class="flag">🇬🇧</span>United Kingdom</div></td>
                 <td class="td-text">minute</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>6,430</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>19,870</span></div><div class="badge badge-green">(+14.3%)</div></div></td>
@@ -1346,8 +1356,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">minute</td>
-                <td class="td-text">King County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
+                <td><div class="td-country"><span class="flag">🇩🇪</span>Germany</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>12,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>7,890</span></div><div class="badge badge-neutral">(-0.78%)</div></div></td>
@@ -1360,8 +1370,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">Appnexus</td>
-                <td class="td-text">Maricopa</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/appnexus.png" alt="Appnexus">Appnexus</div></td>
+                <td><div class="td-country"><span class="flag">🇫🇷</span>France</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>16,780</span></div><div class="badge badge-red">(-10.4%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>9,450</span></div><div class="badge badge-neutral">(-0.62%)</div></div></td>
@@ -1374,8 +1384,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">Appnexus</td>
-                <td class="td-text">Wayne County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/appnexus.png" alt="Appnexus">Appnexus</div></td>
+                <td><div class="td-country"><span class="flag">🇧🇷</span>Brazil</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>8,920</span></div><div class="badge badge-neutral">(—)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>14,560</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1388,8 +1398,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">tripleft</td>
-                <td class="td-text">Clark County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/tripleft.png" alt="tripleft">tripleft</div></td>
+                <td><div class="td-country"><span class="flag">🇨🇦</span>Canada</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>31,450</span></div><div class="badge badge-green">(+16.8%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>18,760</span></div><div class="badge badge-green">(+6.52%)</div></div></td>
@@ -1402,8 +1412,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">tripleft</td>
-                <td class="td-text">San Diego</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/tripleft.png" alt="tripleft">tripleft</div></td>
+                <td><div class="td-country"><span class="flag">🇦🇺</span>Australia</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>11,340</span></div><div class="badge badge-neutral">(-0.27%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>8,760</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1416,8 +1426,8 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td class="td-text">adyoulike</td>
-                <td class="td-text">Broward County</td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/adyoulike.png" alt="adyoulike">adyoulike</div></td>
+                <td><div class="td-country"><span class="flag">🇯🇵</span>Japan</div></td>
                 <td class="td-text">adyoulike</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>7,890</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>13,450</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
