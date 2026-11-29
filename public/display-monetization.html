@@ -790,6 +790,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 14px 10px;
+      position: relative;
     }
     .action-bar.chat-mode .chat-input-row { display: flex; }
     .chat-input {
@@ -806,6 +807,33 @@
       line-height: 1.5;
     }
     .chat-input::placeholder { color: rgba(28,40,51,0.35); }
+    .chat-input:focus::placeholder { color: transparent; }
+    .chat-input.suggesting { caret-color: transparent; }
+    .chat-suggestion {
+      position: absolute;
+      pointer-events: none;
+      font-size: 13.5px;
+      font-family: 'Inter', sans-serif;
+      color: rgba(28,40,51,0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 1.5;
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .chat-suggestion-inner {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .chat-suggestion-inner::after {
+      content: '|';
+      opacity: 1;
+      animation: blink-caret 0.75s step-end infinite;
+    }
+    @keyframes blink-caret { 50% { opacity: 0; } }
     .chat-icon-btn {
       width: 28px; height: 28px;
       display: flex; align-items: center; justify-content: center;
@@ -1457,7 +1485,8 @@
   </div>
   <div class="chat-quote" id="chatQuote"></div>
   <div class="chat-input-row">
-    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Investigate..."></textarea>
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask agent..."></textarea>
+    <div class="chat-suggestion" id="chatSuggestion" style="display:none;"><span class="chat-suggestion-inner" id="chatSuggestionInner"></span></div>
   </div>
 </div>
 <script>
@@ -1536,14 +1565,63 @@
     });
   });
 
+  var SUGGESTION_TEXT = 'What was the CPM last week in Argentina on Amazon?';
+  var suggestionEl = document.getElementById('chatSuggestion');
+  var suggestionInner = document.getElementById('chatSuggestionInner');
+  var typingTimer = null;
+  var typingIdx = 0;
+
+  function scrollSuggestionToEnd() {
+    var containerW = suggestionEl.offsetWidth;
+    var textW = suggestionInner.scrollWidth;
+    if (textW > containerW) {
+      suggestionInner.style.transform = 'translateX(' + (containerW - textW) + 'px)';
+    } else {
+      suggestionInner.style.transform = '';
+    }
+  }
+
+  function startTyping() {
+    if (document.getElementById('chatInput').value.length > 0) return;
+    typingIdx = 0;
+    suggestionInner.textContent = '';
+    suggestionInner.style.transform = '';
+    suggestionEl.style.display = 'block';
+    document.getElementById('chatInput').classList.add('suggesting');
+    function typeNext() {
+      if (typingIdx <= SUGGESTION_TEXT.length && document.getElementById('chatInput').value.length === 0) {
+        suggestionInner.textContent = SUGGESTION_TEXT.slice(0, typingIdx);
+        scrollSuggestionToEnd();
+        typingIdx++;
+        typingTimer = setTimeout(typeNext, 38);
+      }
+    }
+    typeNext();
+  }
+
+  function stopTyping() {
+    clearTimeout(typingTimer);
+    suggestionEl.style.display = 'none';
+    suggestionInner.textContent = '';
+    suggestionInner.style.transform = '';
+    typingIdx = 0;
+    document.getElementById('chatInput').classList.remove('suggesting');
+  }
+
+  document.getElementById('chatInput').addEventListener('focus', startTyping);
+  document.getElementById('chatInput').addEventListener('blur', stopTyping);
+  document.getElementById('chatInput').addEventListener('input', function() {
+    if (this.value.length > 0) stopTyping();
+    else startTyping();
+  });
+
   document.getElementById('chatInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (this.value.trim()) {
-        var q = encodeURIComponent(this.value.trim());
-        var ctx = encodeURIComponent(selectedText);
-        try { sessionStorage.setItem('ah_question', this.value.trim()); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
-        window.location.href = '/agent-hardening.html';
+      var query = this.value.trim() || SUGGESTION_TEXT;
+      if (query) {
+        try { sessionStorage.setItem('ah_question', query); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
+        window.location.href = 'agent-hardening.html';
       }
     } else if (e.key === 'Escape') {
       bar.classList.remove('chat-mode', 'visible');
