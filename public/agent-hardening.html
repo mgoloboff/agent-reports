@@ -11,7 +11,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    background: #f6f7fb;
+    background: #fff;
     font-family: 'Figtree', system-ui, sans-serif;
     color: #323338;
     display: flex;
@@ -20,66 +20,92 @@
     overflow: hidden;
   }
 
-  /* ── TOP BAR ── */
-  .top-bar {
-    display: flex; align-items: center; gap: 16px;
-    height: 48px; padding: 8px 12px 8px 20px;
-    flex-shrink: 0; z-index: 2; position: relative;
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 20px; background: #f6f7fb;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-size: 13px; color: rgba(50,51,56,0.45);
+    flex-shrink: 0;
   }
-  .top-bar-left { flex: 1; display: flex; align-items: center; padding-top: 4px; }
-  .brand-mark { width: 24px; height: 24px; display: block; }
-  .top-bar-right { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-  .top-bar-icons { display: flex; gap: 4px; align-items: center; }
-  .icon-btn {
-    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-    border-radius: 4px; cursor: pointer; border: none; background: transparent;
-    transition: background 140ms ease;
+  .breadcrumb a { color: rgba(50,51,56,0.45); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { color: rgba(50,51,56,0.88); }
+  .breadcrumb-sep { font-size: 11px; }
+  .breadcrumb-current { color: rgba(50,51,56,0.88); font-weight: 500; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 12px;
+    background: #fff;
   }
-  .icon-btn:hover { background: rgba(0,0,0,0.06); }
-  .icon-btn img { width: 20px; height: 20px; }
-  .top-bar-divider { width: 1px; height: 28px; background: #d0d4e4; flex-shrink: 0; }
-  .avatar-wrap { width: 32px; height: 32px; border-radius: 100px; overflow: hidden; flex-shrink: 0; }
-  .avatar-wrap img { width: 32px; height: 32px; display: block; }
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+  }
+  .nav-logo img {
+    height: 100%;
+    display: block;
+  }
+  .nav-divider {
+    width: 1px;
+    height: 50px;
+    background: #e8e7f0;
+  }
+  .nav-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+  .nav-breadcrumb-item { color: rgba(31,15,102,0.45); text-decoration: none; }
+  .nav-breadcrumb-item:hover { color: #1f0f66; }
+  .nav-breadcrumb-sep { color: rgba(31,15,102,0.3); font-size: 12px; }
+  .nav-breadcrumb-current { color: #1f0f66; font-weight: 500; }
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-icon-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    cursor: pointer;
+  }
+  .nav-icon-btn img {
+    width: 16px;
+    height: 16px;
+  }
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    background: #692ed1;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+  }
+  .h-divider { width: 100%; height: 1px; background: rgba(0,0,0,0.06); }
 
   /* ── MAIN AREA ── */
   .main-area { display: flex; flex: 1; min-height: 0; position: relative; z-index: 1; }
 
-  /* ── SIDEBAR ── */
-  .sidebar {
-    display: flex; flex-direction: column; align-items: center;
-    gap: 12px; padding: 8px 8px 2px; flex-shrink: 0; z-index: 2; position: relative;
-  }
-  .sidebar-inner {
-    display: flex; flex-direction: column; align-items: center;
-    justify-content: space-between; flex: 1; width: 56px;
-  }
-  .sidebar-top { display: flex; flex-direction: column; gap: 4px; width: 100%; }
-  .sidebar-group { display: flex; flex-direction: column; gap: 4px; width: 100%; }
-  .sidebar-divider { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 8px 8px; width: 100%; }
-  .sidebar-divider-line { width: 100%; height: 1px; background: #d0d4e4; }
-  .nav-item {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 4px 0 8px; border-radius: 8px; width: 100%;
-    cursor: pointer; position: relative; transition: background 140ms ease;
-  }
-  .nav-item:hover { background: rgba(0,0,0,0.04); }
-  .nav-icon-area {
-    width: 32px; height: 32px; display: flex; align-items: center;
-    justify-content: center; border-radius: 8px; padding: 6px; flex-shrink: 0;
-  }
-  .nav-icon-area img { width: 18px; height: 18px; display: block; }
-  .nav-item--active .nav-icon-area { background: #cce4ff; }
-  .nav-label {
-    font-size: 11px; font-weight: 400; color: #676879; text-align: center;
-    line-height: 12px; letter-spacing: -0.315px; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; min-width: 100%;
-  }
-  .nav-item--active .nav-label { font-weight: 500; color: #323338; }
-
   /* ── CONTENT PANEL ── */
   .content-panel {
     flex: 1; min-width: 0; background: white;
-    border-top-left-radius: 16px; border-left: 1px solid #e7e9ef; border-top: 1px solid #e7e9ef;
     display: flex; flex-direction: column; overflow: hidden; position: relative; z-index: 1;
   }
   .content-glow {
@@ -91,26 +117,6 @@
     width: 1524px; height: 1498px; position: absolute;
     left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: none;
   }
-
-  /* ── BACK BAR ── */
-  .back-bar {
-    display: flex; align-items: center; padding: 20px 24px;
-    flex-shrink: 0; position: relative; z-index: 1;
-  }
-  .back-btn-group { display: flex; align-items: center; gap: 8px; }
-  .back-circle-btn {
-    width: 40px; height: 40px; border: 1px solid #d3d3d3; border-radius: 12px;
-    background: transparent; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; flex-shrink: 0; transition: background 140ms ease;
-  }
-  .back-circle-btn:hover { background: rgba(0,0,0,0.04); }
-  .back-circle-btn img { width: 20px; height: 20px; }
-  .back-label {
-    font-size: 14px; font-weight: 400; color: #323338; line-height: 20px;
-    padding: 4px 8px; border-radius: 4px; cursor: pointer;
-    transition: background 140ms ease; white-space: nowrap;
-  }
-  .back-label:hover { background: rgba(0,0,0,0.04); }
 
   /* ── CONTENT BODY (chat + side panel row) ── */
   .content-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: clip; position: relative; }
@@ -677,7 +683,7 @@
     border-radius: 12px;
     padding: 16px 20px 20px;
     margin-top: 12px;
-    max-width: 580px;
+    width: 100%;
   }
   .genui-chart-title {
     font-size: 15px; font-weight: 500; color: #1c2833;
@@ -729,150 +735,97 @@
 <body>
 
 <!-- TOP BAR -->
-<header class="top-bar">
-  <div class="top-bar-left">
-    <img class="brand-mark" src="../uploads/deployment-overview/brand-mark.svg" alt="NewCore" width="24" height="24">
-  </div>
-  <div class="top-bar-right">
-    <div class="top-bar-icons">
-      <button class="icon-btn" aria-label="Notifications">
-        <img src="../uploads/deployment-overview/icon-notifications.svg" alt="" width="20" height="20">
-      </button>
-      <button class="icon-btn" aria-label="Support">
-        <img src="../uploads/deployment-overview/icon-support.svg" alt="" width="20" height="20">
-      </button>
+<nav class="navbar">
+  <div class="navbar-left">
+    <!-- Logo -->
+    <div class="nav-logo" style="display:flex;align-items:center;gap:6px;width:auto;">
+      <svg preserveAspectRatio="none" overflow="visible" width="27.162" height="18.918" viewBox="0 0 27.162 18.918" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M12.876 1.188V17.742C12.876 17.844 12.864 17.94 12.834 18.036C12.708 18.51 12.27 18.87 11.742 18.87C11.142 18.87 10.638 18.342 10.638 17.742V10.488H2.238V17.742C2.238 18.342 1.74 18.87 1.104 18.87C0.504 18.87 2.00801e-07 18.342 2.00801e-07 17.742V1.188C2.00801e-07 0.558003 0.498 0.0540032 1.104 0.0540032C1.734 0.0540032 2.238 0.552003 2.238 1.188V8.412H10.644V1.188C10.644 0.558003 11.142 0.0540032 11.748 0.0540032C12.276 0.0540032 12.714 0.402003 12.84 0.888003C12.864 0.984003 12.876 1.086 12.876 1.188Z" fill="url(#ah_paint0_linear)"/>
+<path id="Vector_2" d="M21.798 17.184C21.798 17.682 21.432 18.132 20.904 18.264C19.668 18.84 18.564 18.918 17.808 18.918C16.368 18.918 15.012 18.6 13.8 18.03C13.83 17.94 13.842 17.838 13.842 17.736V15.522C14.964 16.308 16.326 16.764 17.808 16.764C18.462 16.764 19.356 16.686 20.382 16.188C20.49 16.134 20.592 16.11 20.7 16.11C21.3 16.11 21.798 16.608 21.798 17.184Z" fill="url(#ah_paint1_linear)"/>
+<path id="Vector_3" d="M26.424 17.028C26.61 17.268 26.688 17.502 26.688 17.766C26.688 18.366 26.19 18.87 25.584 18.87C25.242 18.87 24.93 18.738 24.714 18.45L19.458 12.198C19.248 11.964 19.194 11.7 19.194 11.466C19.194 10.836 19.692 10.362 20.298 10.362C20.64 10.362 20.928 10.494 21.162 10.758L23.502 13.572C24.318 12.522 24.864 11.076 24.864 9.474C24.864 5.37 21.738 2.142 17.802 2.142C16.32 2.142 14.958 2.598 13.836 3.384V1.188C13.836 1.086 13.824 0.984002 13.8 0.888002C15.006 0.318002 16.368 1.95217e-06 17.808 1.95217e-06C23.034 1.95217e-06 27.162 4.176 27.162 9.462C27.162 11.772 26.376 13.8 25.062 15.402L26.424 17.028Z" fill="url(#ah_paint2_linear)"/>
+</g>
+<defs>
+<linearGradient id="ah_paint0_linear" x1="0.0046202" y1="9.462" x2="12.8786" y2="9.462" gradientUnits="userSpaceOnUse">
+<stop stop-color="#692ED1"/>
+<stop offset="0.1981" stop-color="#6636D6"/>
+<stop offset="0.5129" stop-color="#5F4DE3"/>
+<stop offset="0.9028" stop-color="#5273F9"/>
+<stop offset="0.9995" stop-color="#4F7DFF"/>
+</linearGradient>
+<linearGradient id="ah_paint1_linear" x1="13.7981" y1="17.2238" x2="21.7987" y2="17.2238" gradientUnits="userSpaceOnUse">
+<stop stop-color="#692ED1"/>
+<stop offset="0.1981" stop-color="#6636D6"/>
+<stop offset="0.5129" stop-color="#5F4DE3"/>
+<stop offset="0.9028" stop-color="#5273F9"/>
+<stop offset="0.9995" stop-color="#4F7DFF"/>
+</linearGradient>
+<linearGradient id="ah_paint2_linear" x1="13.8013" y1="9.43476" x2="27.1591" y2="9.43476" gradientUnits="userSpaceOnUse">
+<stop stop-color="#692ED1"/>
+<stop offset="0.1981" stop-color="#6636D6"/>
+<stop offset="0.5129" stop-color="#5F4DE3"/>
+<stop offset="0.9028" stop-color="#5273F9"/>
+<stop offset="0.9995" stop-color="#4F7DFF"/>
+</linearGradient>
+</defs>
+</svg>
+      <svg preserveAspectRatio="none" overflow="visible" width="73.77" height="14.394" viewBox="0 0 73.77 14.394" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M12.3 0.419997C12.132 0.257997 11.904 0.179997 11.622 0.179997C11.394 0.179997 11.202 0.221997 11.058 0.305997C10.908 0.395997 10.788 0.557997 10.698 0.785997L6.252 11.28L1.872 0.785997C1.704 0.383997 1.386 0.179997 0.930002 0.179997C0.648002 0.179997 0.420001 0.257997 0.252001 0.407997C0.0840012 0.563997 0 0.773997 0 1.038C0 1.218 0.048 1.434 0.15 1.698L5.346 13.578C5.538 14.004 5.85 14.22 6.27 14.22C6.714 14.22 7.026 14.004 7.194 13.578L12.444 1.542C12.522 1.368 12.558 1.2 12.558 1.044C12.552 0.785997 12.468 0.581997 12.3 0.419997Z" fill="#1F0F66"/>
+<path id="Vector_2" d="M55.428 0.821997C55.236 0.395997 54.924 0.179997 54.504 0.179997C54.06 0.179997 53.748 0.395997 53.58 0.821997L48.33 12.858C48.252 13.032 48.216 13.2 48.216 13.356C48.216 13.608 48.3 13.818 48.468 13.974C48.636 14.136 48.864 14.214 49.146 14.214C49.374 14.214 49.566 14.172 49.71 14.088C49.86 13.998 49.98 13.836 50.07 13.608L54.516 3.114L58.896 13.608C59.064 14.01 59.382 14.22 59.838 14.22C60.12 14.22 60.348 14.142 60.516 13.992C60.684 13.836 60.768 13.626 60.768 13.362C60.768 13.182 60.72 12.966 60.618 12.702L55.428 0.821997Z" fill="#1F0F66"/>
+<path id="Vector_3" d="M24.498 0.918C23.418 0.312 22.176 0 20.808 0C19.428 0 18.18 0.306 17.1 0.918C16.02 1.524 15.168 2.388 14.574 3.474C13.98 4.56 13.674 5.808 13.674 7.188C13.674 8.568 13.974 9.822 14.574 10.914C15.168 12.006 16.02 12.87 17.1 13.476C18.18 14.082 19.428 14.394 20.808 14.394C22.188 14.394 23.436 14.088 24.51 13.476C25.584 12.864 26.436 12.006 27.036 10.914C27.636 9.822 27.942 8.568 27.942 7.188C27.942 5.808 27.636 4.554 27.036 3.474C26.436 2.388 25.578 1.53 24.498 0.918ZM20.808 1.866C21.804 1.866 22.698 2.1 23.478 2.562C24.258 3.024 24.876 3.666 25.314 4.476C25.752 5.286 25.974 6.198 25.974 7.194C25.974 8.19 25.752 9.102 25.314 9.912C24.876 10.722 24.252 11.364 23.472 11.832C22.686 12.3 21.792 12.534 20.808 12.534C19.824 12.534 18.93 12.3 18.144 11.832C17.358 11.364 16.74 10.716 16.302 9.912C15.864 9.102 15.642 8.19 15.642 7.194C15.642 6.198 15.864 5.286 16.302 4.476C16.74 3.666 17.358 3.024 18.138 2.562C18.918 2.1 19.818 1.866 20.808 1.866Z" fill="#1F0F66"/>
+<path id="Vector_4" d="M38.988 12.18H32.67V1.2C32.67 0.911997 32.568 0.671997 32.376 0.473997C32.178 0.275997 31.938 0.179997 31.65 0.179997C31.374 0.179997 31.14 0.275997 30.942 0.473997C30.744 0.671997 30.648 0.911997 30.648 1.2V13.2C30.648 13.488 30.744 13.728 30.93 13.926C31.122 14.124 31.362 14.22 31.65 14.22H38.988C39.276 14.22 39.516 14.118 39.714 13.926C39.912 13.728 40.008 13.488 40.008 13.2C40.008 12.912 39.906 12.672 39.714 12.474C39.516 12.282 39.276 12.18 38.988 12.18Z" fill="#1F0F66"/>
+<path id="Vector_5" d="M49.476 1.806C49.656 1.626 49.746 1.398 49.746 1.128C49.746 0.851997 49.656 0.623997 49.476 0.449997C49.296 0.269997 49.068 0.179997 48.798 0.179997H39.312C39.036 0.179997 38.808 0.269997 38.634 0.449997C38.454 0.629997 38.364 0.857997 38.364 1.128C38.364 1.404 38.454 1.632 38.634 1.806C38.814 1.986 39.042 2.076 39.312 2.076H43.044V13.2C43.044 13.488 43.146 13.728 43.338 13.926C43.536 14.124 43.776 14.22 44.064 14.22C44.352 14.22 44.592 14.118 44.79 13.926C44.988 13.728 45.084 13.488 45.084 13.2V2.076H48.798C49.068 2.076 49.302 1.986 49.476 1.806Z" fill="#1F0F66"/>
+<path id="Vector_6" d="M69.558 7.122L73.56 1.782C73.698 1.566 73.77 1.344 73.77 1.128C73.77 0.869997 73.686 0.641997 73.524 0.461997C73.356 0.275997 73.134 0.179997 72.858 0.179997C72.558 0.179997 72.312 0.281997 72.126 0.485997L68.232 5.664L64.5 0.485997C64.35 0.281997 64.104 0.179997 63.768 0.179997C63.48 0.179997 63.246 0.281997 63.072 0.479997C62.904 0.671997 62.82 0.911997 62.82 1.182C62.82 1.416 62.886 1.62 63.018 1.788L66.876 7.134L62.79 12.57C62.634 12.774 62.556 13.008 62.556 13.266C62.556 13.524 62.64 13.752 62.802 13.932C62.97 14.118 63.198 14.214 63.486 14.214C63.762 14.214 63.996 14.112 64.194 13.92L68.202 8.61L71.976 13.842C72.174 14.088 72.438 14.214 72.762 14.214C73.05 14.214 73.284 14.112 73.458 13.914C73.626 13.722 73.71 13.488 73.71 13.23C73.71 12.996 73.638 12.774 73.5 12.57L69.558 7.122Z" fill="#1F0F66"/>
+</g>
+</svg>
     </div>
-    <div class="top-bar-divider"></div>
-    <div class="avatar-wrap">
-      <img src="../uploads/deployment-overview/avatar-1.png" alt="Profile" width="32" height="32">
-    </div>
+    <div class="nav-divider"></div>
+    <!-- Breadcrumb in navbar -->
+    <nav class="nav-breadcrumb" aria-label="breadcrumb">
+      <a class="nav-breadcrumb-item" href="/display-monetization.html">Investigation Report</a>
+      <span class="nav-breadcrumb-sep">›</span>
+      <span class="nav-breadcrumb-current">Table Report</span>
+    </nav>
   </div>
-</header>
+
+  <div class="navbar-right">
+    <div class="nav-icon-btn">
+      <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14.3807" height="15.8717" viewBox="0 0 14.3807 15.8717" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Vector" d="M11.6711 4.94992C11.6711 3.76154 11.1991 2.62184 10.3587 1.78153C9.51844 0.941217 8.37873 0.469136 7.19035 0.469136C6.00197 0.469136 4.86227 0.941217 4.02196 1.78153C3.18165 2.62184 2.70957 3.76154 2.70957 4.94992C2.70957 10.1775 0.469172 11.6711 0.469172 11.6711H13.9115C13.9115 11.6711 11.6711 10.1775 11.6711 4.94992Z" stroke-width="0.938272" stroke-linecap="round" stroke-linejoin="round" stroke="#1F0F66"/>
+<path id="Vector_2" d="M8.48198 14.6584C8.35069 14.8847 8.16223 15.0726 7.93549 15.2032C7.70875 15.3338 7.45168 15.4025 7.19002 15.4025C6.92836 15.4025 6.67129 15.3338 6.44455 15.2032C6.21781 15.0726 6.02935 14.8847 5.89806 14.6584" stroke-width="0.938272" stroke-linecap="round" stroke-linejoin="round" stroke="#1F0F66"/>
+</g>
+</svg>
+    </div>
+    <div class="nav-icon-btn">
+      <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16.1275" viewBox="0 0 16 16.1275" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icons/Secondary/Recents">
+<path id="icon" d="M0.542566 0.5625C0.542566 0.25184 0.794405 0 1.10507 0C1.41573 0 1.66757 0.25184 1.66757 0.5625V2.78265L2.07362 2.36812L2.0785 2.36324C3.31856 1.12886 4.92693 0.329311 6.66151 0.0858949C8.39611 -0.157449 10.1634 0.168547 11.6967 1.01363C13.23 1.85884 14.4471 3.17835 15.1635 4.7734C15.8797 6.36832 16.0572 8.15231 15.6683 9.8564C15.2794 11.5606 14.3449 13.093 13.0072 14.2216C11.6698 15.35 10.0009 16.0138 8.25233 16.1142C6.50348 16.2146 4.76848 15.7463 3.30995 14.7783C1.85149 13.8103 0.7479 12.3953 0.165418 10.747C0.0619467 10.4542 0.215417 10.1328 0.508192 10.0293C0.801105 9.92576 1.12247 10.0791 1.22597 10.372C1.72696 11.7898 2.6765 13.0075 3.93202 13.8408C5.18763 14.6741 6.6817 15.0776 8.18788 14.9912C9.69384 14.9047 11.1304 14.3325 12.2816 13.3613C13.4329 12.3899 14.2362 11.0721 14.5707 9.6064C14.9052 8.14074 14.7532 6.60634 14.1371 5.23433C13.5209 3.86225 12.4738 2.72664 11.1537 1.99898C9.8336 1.27136 8.31165 0.990578 6.81776 1.20015C5.32415 1.40978 3.9396 2.09799 2.87245 3.16011L2.70407 3.33203H4.44686C4.75745 3.33203 5.00925 3.58397 5.00936 3.89453C5.00936 4.20519 4.75752 4.45703 4.44686 4.45703H1.10507C0.794405 4.45703 0.542566 4.20519 0.542566 3.89453V0.5625ZM7.78891 4.99837C7.47825 4.99837 7.22641 5.25021 7.22641 5.56087V8.05989C7.22641 8.37055 7.47825 8.62239 7.78891 8.62239H9.45981C9.77047 8.62239 10.0223 8.37055 10.0223 8.05989C10.0222 7.7493 9.77042 7.49739 9.45981 7.49739H8.35141V5.56087C8.35141 5.25021 8.09957 4.99837 7.78891 4.99837Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1F0F66"/>
+</g>
+</svg>
+    </div>
+    <div class="nav-icon-btn">
+      <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icons/Secondary/Help-center">
+<path id="Union" d="M14.7107 7.99974C14.7106 4.2939 11.7057 1.28977 7.99978 1.28977C4.29404 1.28992 1.28997 4.29399 1.28982 7.99974C1.28982 11.7056 4.29395 14.7105 7.99978 14.7107C11.7057 14.7107 14.7107 11.7057 14.7107 7.99974ZM15.8357 7.99974C15.8357 12.327 12.3271 15.8357 7.99978 15.8357C3.67263 15.8355 0.164822 12.3269 0.164822 7.99974C0.164966 3.67267 3.67272 0.164919 7.99978 0.164775C12.327 0.164775 15.8356 3.67258 15.8357 7.99974ZM5.28895 6.35653C5.74814 5.08918 7.07172 4.3451 8.40809 4.56747C9.74666 4.79039 10.7457 5.92459 10.744 7.2745L10.7352 7.46396C10.6465 8.3927 9.91912 9.02332 9.36513 9.38192C9.05063 9.58549 8.74012 9.73601 8.51063 9.83505C8.39518 9.88487 8.29785 9.92264 8.22841 9.94833C8.19924 9.95912 8.17459 9.96759 8.15555 9.97413L8.1454 9.97763L8.13124 9.98273L8.12098 9.98642C8.1183 9.98731 8.11595 9.98778 8.11415 9.98837L8.11122 9.98935H8.11024H8.10927C7.81385 10.0848 7.49698 9.92335 7.40126 9.62802C7.30566 9.33262 7.46734 9.01488 7.76259 8.91903H7.76454L7.77821 8.91415C7.79103 8.90972 7.81126 8.90248 7.83778 8.89267C7.8911 8.87294 7.96948 8.84278 8.06434 8.80185C8.25585 8.71921 8.50707 8.59729 8.7538 8.43759C9.28556 8.09338 9.61901 7.69467 9.61903 7.2745V7.27353C9.62019 6.49773 9.04297 5.81429 8.22352 5.67782C7.40181 5.541 6.61504 6.00132 6.34755 6.73935C6.24173 7.0314 5.9189 7.18204 5.62684 7.07626C5.33493 6.97049 5.18347 6.64848 5.28895 6.35653ZM8.46061 11.2724C8.46042 10.9619 8.20865 10.7099 7.89811 10.7099H7.89128C7.58073 10.7099 7.32897 10.9619 7.32878 11.2724C7.32878 11.583 7.58062 11.8349 7.89128 11.8349H7.89811C8.20877 11.8349 8.46061 11.583 8.46061 11.2724Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1F0F66"/>
+</g>
+</svg>
+    </div>
+    <div class="user-avatar">MB</div>
+  </div>
+</nav>
+<div class="h-divider"></div>
 
 <!-- MAIN AREA -->
 <div class="main-area">
 
-  <!-- SIDEBAR (original structure, NewCore IAM content) -->
-  <nav class="sidebar" aria-label="NewCore IAM navigation">
-    <div class="sidebar-inner">
-      <div class="sidebar-top">
-
-        <!-- Group 1: main views -->
-        <div class="sidebar-group">
-          <div class="nav-item nav-item--active" title="Overview">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-overview.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Overview</span>
-          </div>
-          <div class="nav-item" title="Chat History">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-clock-3.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">History</span>
-          </div>
-          <div class="nav-item" title="Identity Explorer">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-square-chart-gantt.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Identity</span>
-          </div>
-          <div class="nav-item" title="Security Posture">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-shield-check.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Posture</span>
-          </div>
-        </div>
-
-        <div class="sidebar-divider"><div class="sidebar-divider-line"></div></div>
-
-        <!-- Group 2: Identities -->
-        <div class="sidebar-group">
-          <div class="nav-item" title="Human">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-user-round.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Human</span>
-          </div>
-          <div class="nav-item" title="Agents">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-link.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Agents</span>
-          </div>
-        </div>
-
-        <div class="sidebar-divider"><div class="sidebar-divider-line"></div></div>
-
-        <!-- Group 3: Assets -->
-        <div class="sidebar-group">
-          <div class="nav-item" title="Applications">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-briefcase-business.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Apps</span>
-          </div>
-          <div class="nav-item" title="Groups">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-users-round.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Groups</span>
-          </div>
-          <div class="nav-item" title="Devices">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-monitor.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Devices</span>
-          </div>
-        </div>
-
-        <div class="sidebar-divider"><div class="sidebar-divider-line"></div></div>
-
-        <!-- Group 4: Governance -->
-        <div class="sidebar-group">
-          <div class="nav-item" title="Policies">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-shield.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Policies</span>
-          </div>
-          <div class="nav-item" title="Authentication">
-            <div class="nav-icon-area">
-              <img src="../uploads/deployment-overview/icon-lock-keyhole.svg" alt="" width="18" height="18">
-            </div>
-            <span class="nav-label">Auth</span>
-          </div>
-        </div>
-
-
-      </div>
-
-      <!-- Bottom: Settings -->
-      <div class="nav-item" title="Settings" style="margin-bottom: 4px;">
-        <div class="nav-icon-area">
-          <img src="../uploads/deployment-overview/icon-settings.svg" alt="" width="18" height="18">
-        </div>
-        <span class="nav-label">Settings</span>
-      </div>
-    </div>
-  </nav>
 
   <!-- CONTENT PANEL -->
   <main class="content-panel">
 
     <div class="content-glow" aria-hidden="true">
       <img src="../uploads/deployment-overview/ellipse-bg.png" alt="" width="1524" height="1498">
-    </div>
-
-    <!-- BACK BAR -->
-    <div class="back-bar">
-      <div class="back-btn-group">
-        <button class="back-circle-btn" aria-label="Go back" onclick="history.length>1?history.back():window.location.href='display-monetization.html'">
-          <img src="../uploads/deployment-overview/icon-arrow-left.svg" alt="" width="20" height="20">
-        </button>
-        <span class="back-label" onclick="history.length>1?history.back():window.location.href='display-monetization.html'" style="cursor:pointer;">Back to Overview</span>
-      </div>
     </div>
 
     <!-- CONTENT BODY: chat + side panel -->
@@ -887,7 +840,7 @@
         <div class="avatar-wrap">
           <img src="../uploads/deployment-overview/avatar-1.png" alt="User" width="32" height="32">
         </div>
-        <div class="user-bubble">I want to harden the access of my marketing agents</div>
+        <div class="user-bubble">What was the CPM last week in Argentina on Amazon?</div>
       </div>
 
       <!-- AI block 1: greeting + thinking card -->

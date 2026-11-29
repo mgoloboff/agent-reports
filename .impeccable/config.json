@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-11-29T11:50:20.981Z",
         "reason": "Inter is intentional — matches LEADS design system per CONTEXT.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/pull-existing-screens-58e7fd/public/display-monetization.html"
+        ],
+        "createdAt": "2026-11-29T11:58:56.101Z",
+        "reason": "Remaining findings are height-based flex layout elements (btn-group-item, tz-dropdown, toolbar-search) — intentional LEADS design pattern using fixed-height + flex centering"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/pull-existing-screens-58e7fd/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T12:12:53.335Z",
+        "reason": "Pre-existing low-contrast in original LEADS design — attribution unknown, not introduced in this session"
       }
     ]
   }

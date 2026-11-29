@@ -420,8 +420,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      height: 24px;
-      padding: 2px 8px;
+      padding: 8px;
       background: rgba(0,0,0,0.04);
       border-radius: 4px;
       font-size: 12px;
@@ -624,7 +623,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 6px;
+      padding: 8px;
       border-radius: 4px;
       font-size: 11.5px;
       font-weight: 500;
@@ -685,7 +684,7 @@
       gap: 4px;
       border: 1px solid rgba(0,0,0,0.15);
       border-radius: 4px;
-      padding: 2px 8px;
+      padding: 8px;
       cursor: pointer;
       font-size: 13px;
       color: rgba(28,40,51,0.88);
@@ -1528,7 +1527,7 @@
         var q = encodeURIComponent(this.value.trim());
         var ctx = encodeURIComponent(selectedText);
         try { sessionStorage.setItem('ah_question', this.value.trim()); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
-        window.location.href = 'agent-hardening.html?q=' + q + '&ctx=' + ctx;
+        window.location.href = '/agent-hardening.html';
       }
     } else if (e.key === 'Escape') {
       bar.classList.remove('chat-mode', 'visible');
