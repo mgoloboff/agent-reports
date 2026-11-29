@@ -1,11 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { renderMarkdown } from "@/lib/markdown";
 
-export default function NewReportPage() {
+function NewReportContent() {
   const params = useSearchParams();
   const prompt = params.get("prompt") ?? "";
 
@@ -143,5 +143,13 @@ export default function NewReportPage() {
         ) : null}
       </main>
     </div>
+  );
+}
+
+export default function NewReportPage() {
+  return (
+    <Suspense>
+      <NewReportContent />
+    </Suspense>
   );
 }
