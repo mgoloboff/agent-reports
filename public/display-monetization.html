@@ -551,10 +551,10 @@
     .table-scroll {
       flex: 1;
       overflow: auto;
-      border-top: 1px solid #ccd6d9;
-      border-left: 1px solid #ccd6d9;
-      border-right: 1px solid #ccd6d9;
-      border-radius: 2px 2px 0 0;
+      border-top: 1px solid #D0D4E4;
+      border-left: 1px solid #D0D4E4;
+      border-right: 1px solid #D0D4E4;
+      border-radius: 8px 8px 0 0;
       margin: 0 24px;
     }
 
@@ -603,7 +603,7 @@
     .td-country { display: flex; align-items: center; gap: 6px; color: #111827; font-weight: 400; }
     .td-country .flag { font-size: 15px; line-height: 1; flex-shrink: 0; }
     .td-bidder { display: flex; align-items: center; gap: 7px; color: #111827; font-weight: 400; }
-    .bidder-avatar { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0; line-height: 1; font-family: 'Inter', sans-serif; }
+    .bidder-logo { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; object-fit: contain; }
 
     .cell-metric {
       display: flex;
@@ -1308,7 +1308,7 @@
 
               <!-- Data Rows -->
               <tr class="data-row" data-investigate="agent-hardening.html">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#FF9900">A</span>Amazon</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/amazon.png" alt="Amazon">Amazon</div></td>
                 <td><div class="td-country"><span class="flag">🇺🇸</span>United States</div></td>
                 <td class="td-text">Amazon DSP</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>24,850</span></div><div class="badge badge-green">(+9.13%)</div></div></td>
@@ -1322,7 +1322,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#1a1a2e">m</span>minute</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
                 <td><div class="td-country"><span class="flag">🇦🇷</span>Argentina</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>8,760</span></div><div class="badge badge-neutral">(-0.53%)</div></div></td>
@@ -1336,7 +1336,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#1a1a2e">m</span>minute</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
                 <td><div class="td-country"><span class="flag">🇬🇧</span>United Kingdom</div></td>
                 <td class="td-text">minute</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>6,430</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1350,7 +1350,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#1a1a2e">m</span>minute</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/minutemedia.png" alt="minute">minute</div></td>
                 <td><div class="td-country"><span class="flag">🇩🇪</span>Germany</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>12,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1364,7 +1364,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#0066CC">A</span>Appnexus</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/appnexus.png" alt="Appnexus">Appnexus</div></td>
                 <td><div class="td-country"><span class="flag">🇫🇷</span>France</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>16,780</span></div><div class="badge badge-red">(-10.4%)</div></div></td>
@@ -1378,7 +1378,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#0066CC">A</span>Appnexus</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/appnexus.png" alt="Appnexus">Appnexus</div></td>
                 <td><div class="td-country"><span class="flag">🇧🇷</span>Brazil</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>8,920</span></div><div class="badge badge-neutral">(—)</div></div></td>
@@ -1392,7 +1392,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#2d6a4f">t</span>tripleft</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/tripleft.png" alt="tripleft">tripleft</div></td>
                 <td><div class="td-country"><span class="flag">🇨🇦</span>Canada</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>31,450</span></div><div class="badge badge-green">(+16.8%)</div></div></td>
@@ -1406,7 +1406,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#2d6a4f">t</span>tripleft</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/tripleft.png" alt="tripleft">tripleft</div></td>
                 <td><div class="td-country"><span class="flag">🇦🇺</span>Australia</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>11,340</span></div><div class="badge badge-neutral">(-0.27%)</div></div></td>
@@ -1420,7 +1420,7 @@
                 <td><div class="cell-metric"></div></td>
               </tr>
               <tr class="data-row">
-                <td><div class="td-bidder"><span class="bidder-avatar" style="background:#e63946">a</span>adyoulike</div></td>
+                <td><div class="td-bidder"><img class="bidder-logo" src="logos/adyoulike.png" alt="adyoulike">adyoulike</div></td>
                 <td><div class="td-country"><span class="flag">🇯🇵</span>Japan</div></td>
                 <td class="td-text">adyoulike</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>7,890</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
