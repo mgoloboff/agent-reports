@@ -568,7 +568,7 @@
       background: #fff;
       border-bottom: 1px solid #e8eaed;
       height: 38px;
-      padding: 10px;
+      padding: 10px 24px;
       font-size: 12px;
       font-weight: 500;
       color: #6b7280;
@@ -579,7 +579,7 @@
       z-index: 1;
     }
 
-    tbody tr { border-bottom: 1px solid #f0f2f5; }
+    tbody tr { border-bottom: none; }
 
     tbody tr.total-row { background: #fff; }
     tbody tr.data-row  { background: #f8f9fb; }
@@ -587,8 +587,8 @@
     tbody tr:hover { background: #f0f6ff; }
 
     td {
-      height: 36px;
-      padding: 9px 10px;
+      height: 44px;
+      padding: 11px 24px;
       font-size: 12.5px;
       white-space: nowrap;
       vertical-align: middle;
@@ -596,13 +596,13 @@
 
     .td-label {
       font-weight: 600;
-      color: #111827;
+      color: #323338;
     }
 
-    .td-text { color: #111827; font-weight: 400; }
-    .td-country { display: flex; align-items: center; gap: 6px; color: #111827; font-weight: 400; }
+    .td-text { color: #323338; font-weight: 400; }
+    .td-country { display: flex; align-items: center; gap: 6px; color: #323338; font-weight: 400; }
     .td-country .flag { font-size: 15px; line-height: 1; flex-shrink: 0; }
-    .td-bidder { display: flex; align-items: center; gap: 7px; color: #111827; font-weight: 400; }
+    .td-bidder { display: flex; align-items: center; gap: 7px; color: #323338; font-weight: 400; }
     .bidder-logo { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; object-fit: contain; }
 
     .cell-metric {
@@ -611,15 +611,22 @@
       gap: 6px;
     }
 
+    .cell-metric > .badge { order: -1 !important; }
+
     .metric-value {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 3px;
       font-weight: 500;
+      flex: 1;
     }
 
-    .metric-value span { font-family: 'Inter', sans-serif; color: #111827; }
+    .metric-value span { font-family: 'Inter', sans-serif; color: #323338; }
 
+    .arrow-up, .arrow-down { display: inline-block; width: 11px; text-align: center; }
+    td:has(.cell-metric) { text-align: right; }
+    thead th:nth-child(n+4) { text-align: right; }
     .arrow-up   { color: #52c41a; font-size: 11px; font-weight: 500; }
     .arrow-down { color: #ff4d4f; font-size: 11px; font-weight: 500; }
 
@@ -636,7 +643,7 @@
 
     .badge-green  { background: #f6ffed; color: #389e0d; }
     .badge-red    { background: #fff2f0; color: #cf1322; }
-    .badge-neutral{ color: #6b7280; }
+    .badge-neutral{ color: #676879; }
 
     /* ── Pagination ── */
     .pagination-bar {
