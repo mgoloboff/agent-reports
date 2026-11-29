@@ -642,33 +642,34 @@
   /* ── PROMPT BAR ── */
   .prompt-wrap { padding: 0 20% 8px; flex-shrink: 0; position: relative; z-index: 1; }
   .prompt-box {
-    background: white; border: 1px solid #d0d4e4; border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    display: flex; flex-direction: column; gap: 8px; padding: 12px 0 16px;
+    background: #fff; border: 1px solid #d0d4e4; border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    display: flex; flex-direction: row; align-items: center;
+    gap: 4px; padding: 10px 10px 10px 14px;
+    transition: border-color 0.15s;
   }
-  .prompt-text-area { padding: 0 16px; min-height: 40px; display: flex; align-items: flex-end; }
+  .prompt-box:focus-within { border-color: #a8adcc; }
   .prompt-textarea {
     font-size: 16px; line-height: 1.5; color: #323338; font-weight: 400;
     flex: 1; outline: none; border: none; background: transparent;
-    resize: none; min-height: 24px; font-family: 'Figtree', sans-serif;
+    resize: none; min-height: 24px; max-height: 100px;
+    font-family: 'Figtree', sans-serif;
   }
-  .prompt-textarea::placeholder { color: #676879; }
-  .prompt-footer { display: flex; align-items: center; padding: 0 16px; }
+  .prompt-textarea::placeholder { color: #9699a6; }
   .prompt-attach-btn {
-    width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
-    border-radius: 4px; cursor: pointer; border: none; background: transparent;
-    transition: background 140ms ease;
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border-radius: 6px; cursor: pointer; border: none; background: none;
+    color: #9699a6; transition: color 140ms ease; flex-shrink: 0;
   }
-  .prompt-attach-btn:hover { background: rgba(0,0,0,0.06); }
-  .prompt-attach-btn img { width: 16px; height: 16px; }
-  .prompt-spacer { flex: 1; }
+  .prompt-attach-btn:hover { color: #676879; }
   .prompt-send-btn {
-    width: 24px; height: 24px; background: #ecedf5; border-radius: 4px;
+    width: 28px; height: 28px; background: #ecedf5; border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; border: none; transition: background 140ms ease;
+    cursor: pointer; border: none; color: #676879; flex-shrink: 0;
+    transition: background 140ms ease, color 140ms ease;
   }
-  .prompt-send-btn:hover { background: #d8daf0; }
-  .prompt-send-btn img { width: 16px; height: 16px; }
+  .prompt-send-btn:hover:not(:disabled) { background: #6b5fe3; color: white; }
+  .prompt-send-btn:disabled { opacity: 0.35; cursor: default; }
 
   /* ── UTILS ── */
   @keyframes loader-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -1289,18 +1290,18 @@
     <!-- PROMPT BAR -->
     <div class="prompt-wrap">
       <div class="prompt-box">
-        <div class="prompt-text-area">
-          <textarea class="prompt-textarea" id="prompt-input" rows="1" placeholder="Message..." aria-label="Message input"></textarea>
-        </div>
-        <div class="prompt-footer">
-          <button class="prompt-attach-btn" aria-label="Attach file">
-            <img src="../uploads/deployment-overview/icon-attach.svg" alt="" width="16" height="16">
-          </button>
-          <div class="prompt-spacer"></div>
-          <button class="prompt-send-btn" aria-label="Send message">
-            <img src="../uploads/deployment-overview/icon-arrow-right.svg" alt="" width="16" height="16">
-          </button>
-        </div>
+        <button class="prompt-attach-btn" aria-label="Add context">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/>
+          </svg>
+        </button>
+        <textarea class="prompt-textarea" id="prompt-input" rows="1" placeholder="Message..." aria-label="Message input"
+          oninput="autoResize(this);updateSendBtn(this)"></textarea>
+        <button class="prompt-send-btn" id="chatSendBtn" aria-label="Send message" disabled>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 7H2M7 2l5 5-5 5"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -2312,6 +2313,16 @@ function relSelect(id) {
     });
   }
   links.innerHTML = html || '<span class="rel-links-label">No direct connections</span>';
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function updateSendBtn(el) {
+  var btn = document.getElementById('chatSendBtn');
+  if (btn) btn.disabled = !el.value.trim();
 }
 </script>
 
