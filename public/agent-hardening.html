@@ -687,8 +687,8 @@
     margin-top: 12px;
     width: 100%;
   }
-  .rel-title { font-size: 15px; font-weight: 500; color: #1c2833; letter-spacing: -0.2px; }
-  .rel-desc { font-size: 12.5px; color: #9699a6; margin-top: 2px; }
+  .rel-title { font-size: 17px; font-weight: 500; color: #1c2833; letter-spacing: -0.2px; }
+  .rel-desc { font-size: 14.5px; color: #9699a6; margin-top: 2px; }
   .rel-canvas {
     margin-top: 14px; background: #f4f5f8; border-radius: 10px;
     overflow: hidden;
@@ -710,17 +710,17 @@
   .rel-node.dimmed circle.rel-health-warning,
   .rel-node.dimmed circle.rel-health-critical { fill: #d4d7de; }
   .rel-node.dimmed .rel-health-text { fill: #d4d7de; }
-  .rel-node-label { font-size: 12.5px; font-weight: 600; fill: #1f2937; font-family: 'Figtree', system-ui, sans-serif; }
-  .rel-node-sub { font-size: 10px; fill: #6b7280; font-family: 'Figtree', system-ui, sans-serif; }
-  .rel-node-kind { font-size: 8.5px; fill: #9ca3af; font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 0.5px; }
+  .rel-node-label { font-size: 14.5px; font-weight: 600; fill: #1f2937; font-family: 'Figtree', system-ui, sans-serif; }
+  .rel-node-sub { font-size: 12px; fill: #6b7280; font-family: 'Figtree', system-ui, sans-serif; }
+  .rel-node-kind { font-size: 10.5px; fill: #9ca3af; font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 0.5px; }
   .rel-health-ok { fill: #059669; }
   .rel-health-warning { fill: #d97706; }
   .rel-health-critical { fill: #dc2626; }
-  .rel-health-text { font-size: 9px; font-weight: 500; font-family: 'Figtree', system-ui, sans-serif; }
+  .rel-health-text { font-size: 11px; font-weight: 500; font-family: 'Figtree', system-ui, sans-serif; }
   .rel-edge { fill: none; stroke: #94a3b8; stroke-width: 1.5; transition: stroke 0.25s, opacity 0.25s, stroke-width 0.25s; }
   .rel-edge.dimmed { opacity: 0.1; }
   .rel-edge.lit { stroke: #6366f1; stroke-width: 2.5; opacity: 1; }
-  .rel-edge-label { font-size: 9px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; transition: opacity 0.25s, fill 0.25s; }
+  .rel-edge-label { font-size: 11px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; transition: opacity 0.25s, fill 0.25s; }
   .rel-edge-label.dimmed { opacity: 0.08; }
   .rel-edge-label.lit { fill: #6366f1; font-weight: 600; opacity: 1; }
   .rel-detail {
@@ -728,8 +728,8 @@
     border-top: 1px solid rgba(0,0,0,0.06);
   }
   .rel-detail-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .rel-detail-name { font-size: 14px; font-weight: 500; color: #1c2833; }
-  .rel-detail-meta { font-size: 11px; color: #9ca3af; }
+  .rel-detail-name { font-size: 16px; font-weight: 500; color: #1c2833; }
+  .rel-detail-meta { font-size: 13px; color: #9ca3af; }
   .rel-badge {
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 100px;
@@ -738,16 +738,16 @@
   .rel-badge-warning { background: #fffbeb; color: #d97706; }
   .rel-badge-critical { background: #fef2f2; color: #dc2626; }
   .rel-badge-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-  .rel-detail-desc { font-size: 12.5px; color: #6b7280; margin-top: 6px; line-height: 1.5; }
+  .rel-detail-desc { font-size: 14.5px; color: #6b7280; margin-top: 6px; line-height: 1.5; }
   .rel-links { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .rel-links-label { font-size: 12px; color: #9ca3af; flex-shrink: 0; }
+  .rel-links-label { font-size: 14px; color: #9ca3af; flex-shrink: 0; }
   .rel-chip {
     font-size: 12px; color: #374151; background: #f3f4f6;
     border: 1px solid #e5e7eb; border-radius: 6px;
     padding: 6px 12px; cursor: pointer; font-family: 'Figtree', system-ui, sans-serif;
   }
   .rel-chip:hover { background: #e5e7eb; }
-  .rel-chip-evidence { font-size: 11px; color: #6b7280; margin-left: 4px; }
+  .rel-chip-evidence { font-size: 13px; color: #6b7280; margin-left: 4px; }
   .rel-legend {
     display: flex; align-items: center; gap: 16px; margin-top: 12px;
     padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06);
@@ -952,10 +952,10 @@
               <g class="rel-node rel-anim" style="animation-delay:0.3s" data-id="supply" onclick="relSelect('supply')">
                 <rect class="rel-node-bg" x="265" y="32" width="185" height="80" rx="10"/>
                 <text class="rel-node-label" x="277" y="55">Supply –23%</text>
-                <text class="rel-node-sub" x="277" y="73">Impressions week-over-week</text>
+                <text class="rel-node-sub" x="277" y="73">vs prior week</text>
                 <text class="rel-node-kind" x="277" y="100">INVENTORY</text>
-                <circle cx="440" cy="97" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="392" y="101">Warning</text>
+                <circle cx="444" cy="97" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="384" y="101">Warning</text>
               </g>
               <!-- Node 4: Demand Surge -->
               <g class="rel-node rel-anim" style="animation-delay:0.35s" data-id="demand" onclick="relSelect('demand')">
@@ -963,8 +963,8 @@
                 <text class="rel-node-label" x="277" y="205">Demand Surge</text>
                 <text class="rel-node-sub" x="277" y="223">+3 new buyers entered</text>
                 <text class="rel-node-kind" x="277" y="250">MARKET</text>
-                <circle cx="440" cy="247" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="392" y="251">Warning</text>
+                <circle cx="444" cy="247" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="384" y="251">Warning</text>
               </g>
               <!-- Node 5: Argentina CPM (outcome) -->
               <g class="rel-node rel-anim active" style="animation-delay:0.5s" data-id="cpm" onclick="relSelect('cpm')">
@@ -972,8 +972,8 @@
                 <text class="rel-node-label" x="542" y="122">Argentina CPM</text>
                 <text class="rel-node-sub" x="542" y="142">↑ 11% · $5.14 peak</text>
                 <text class="rel-node-kind" x="542" y="174">METRIC</text>
-                <circle cx="707" cy="171" r="4" class="rel-health-critical"/>
-                <text class="rel-health-text rel-health-critical" x="659" y="175">Critical</text>
+                <circle cx="709" cy="171" r="4" class="rel-health-critical"/>
+                <text class="rel-health-text rel-health-critical" x="646" y="175">Critical</text>
               </g>
             </svg>
           </div>
