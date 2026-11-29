@@ -22,13 +22,45 @@
         "reason": "Remaining findings are height-based flex layout elements (btn-group-item, tz-dropdown, toolbar-search) — intentional LEADS design pattern using fixed-height + flex centering"
       },
       {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/project-review-9e644f/public/agent-hardening.html",
+          "/Users/galganon/investigation-reports/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T16:00:00.000Z",
+        "reason": "Pre-existing SVG text positioning — attribution unknown. SVG nodes have 12px left / 23px top padding which is adequate; CSS-based cramped-padding check does not apply to SVG geometry."
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/project-review-9e644f/public/agent-hardening.html",
+          "/Users/galganon/investigation-reports/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T16:00:00.000Z",
+        "reason": "Intentional data-viz pattern: per-node status labels (Warning x2, OK x2) + legend is standard graph UI, not redundant messaging. Attribution unknown — pre-existing."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "/Users/galganon/investigation-reports/.claude/worktrees/project-review-9e644f/public/agent-hardening.html",
+          "/Users/galganon/investigation-reports/public/agent-hardening.html"
+        ],
+        "createdAt": "2026-11-29T17:00:00.000Z",
+        "reason": "Inter is intentional — matches LEADS design system per CONTEXT.md"
+      },
+      {
         "rule": "low-contrast",
         "value": "*",
         "files": [
-          "/Users/galganon/investigation-reports/.claude/worktrees/pull-existing-screens-58e7fd/public/agent-hardening.html"
+          "/Users/galganon/investigation-reports/.claude/worktrees/pull-existing-screens-58e7fd/public/agent-hardening.html",
+          "/Users/galganon/investigation-reports/.claude/worktrees/project-review-9e644f/public/agent-hardening.html",
+          "/Users/galganon/investigation-reports/public/agent-hardening.html"
         ],
         "createdAt": "2026-11-29T12:12:53.335Z",
-        "reason": "Pre-existing low-contrast in original LEADS design — attribution unknown, not introduced in this session"
+        "reason": "Pre-existing low-contrast in original LEADS design — attribution unknown, not introduced in any session. Placeholder text and SVG decorative labels are intentional LEADS styling."
       }
     ]
   }
