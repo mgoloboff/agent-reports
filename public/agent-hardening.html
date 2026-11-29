@@ -113,7 +113,7 @@
   .back-label:hover { background: rgba(0,0,0,0.04); }
 
   /* ── CONTENT BODY (chat + side panel row) ── */
-  .content-body { display: flex; flex: 1; min-height: 0; overflow: clip; position: relative; }
+  .content-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: clip; position: relative; }
   .chat-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
 
   /* ── CHAT AREA ── */
@@ -669,6 +669,61 @@
   .fade-in { animation: fadeIn 350ms ease both; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .hidden { display: none !important; }
+
+  /* ── CHART CARD (g1-labs style) ── */
+  .genui-chart-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 16px 20px 20px;
+    margin-top: 12px;
+    max-width: 580px;
+  }
+  .genui-chart-title {
+    font-size: 15px; font-weight: 500; color: #1c2833;
+    letter-spacing: -0.2px; line-height: 1.4;
+  }
+  .genui-chart-desc {
+    font-size: 12.5px; color: #9699a6; margin-top: 2px;
+  }
+  .genui-chart-svg-wrap { margin-top: 14px; }
+  .genui-chart-summary {
+    font-size: 13px; color: #6b7280; margin-top: 10px; line-height: 1.5;
+  }
+  .gchart-axis {
+    font-size: 11px; fill: #9699a6;
+    font-family: 'Figtree', system-ui, sans-serif;
+  }
+  .genui-chart-svg-wrap { position: relative; }
+  .gchart-tooltip {
+    position: absolute;
+    background: #1c2833;
+    border-radius: 8px;
+    padding: 8px 12px;
+    pointer-events: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 120ms ease;
+    z-index: 10;
+  }
+  .gchart-tooltip.visible { opacity: 1; }
+  .gchart-tooltip-date {
+    font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.55);
+    font-family: 'Figtree', system-ui, sans-serif;
+    margin-bottom: 4px;
+  }
+  .gchart-tooltip-row {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 500; color: #fff;
+    font-family: 'Figtree', system-ui, sans-serif;
+  }
+  .gchart-tooltip-swatch {
+    width: 8px; height: 8px; border-radius: 2px;
+    background: #166534; flex-shrink: 0;
+  }
+  .gchart-tooltip-label { color: rgba(255,255,255,0.6); font-weight: 400; }
+  .gchart-tooltip-val { margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -850,7 +905,7 @@
               <circle cx="15.7" cy="10.9" r="0.7" fill="white"/>
               <path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/>
             </svg>
-            <span>I'll scan your marketing agents, check their access policies, app connections, and owner records — then give you a hardening plan you can act on right now.</span>
+            <span>I pulled the CPM data for Amazon DSP in Argentina. Here's how it looked over the last 7 days.</span>
           </p>
         </div>
 
@@ -870,127 +925,83 @@
         </div>
       </div>
 
-      <!-- AI block 2: table + CTA (revealed after processing) -->
+      <!-- AI block 2: CPM chart (revealed after processing) -->
       <div class="ai-response hidden" id="ai-block-2">
-        <div class="table-container">
-          <p class="table-section-title">6 agents owned by Marketing</p>
-          <table class="agent-table" id="agent-table">
-            <thead>
-              <tr>
-                <th>Agent</th>
-                <th>Risk</th>
-                <th>App</th>
-                <th>Profile</th>
-                <th>Tools</th>
-                <th>Groups</th>
-                <th>Owner</th>
-                <th>Policy</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Mia — Critical -->
-              <tr data-agent="mia">
-                <td><div class="agent-info"><span class="agent-name">Mia</span><span class="agent-role-text">Lead qualifier</span></div></td>
-                <td><div class="risk-chip risk-critical"><span class="risk-bar"></span><span class="risk-label">Critical</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-google-cloud.png" class="app-logo-img" alt="Salesforce"><span class="app-plain-text">Discovered</span></div></td>
-                <td><span class="app-plain-text">Named</span></td>
-                <td><span class="tools-text">12 tools · <span class="tools-write">5 write</span></span></td>
-                <td><span class="group-chip">Sales</span></td>
-                <td><span class="owner-initials"><img src="../uploads/deployment-overview/avatar-bg-ds.svg" class="oi-bg" alt=""><img src="../uploads/deployment-overview/avatar-ring.svg" class="oi-ring" alt=""><span class="oi-text">DS</span></span></td>
-                <td><span class="policy-dot policy-dot-none">Not assigned</span></td>
-              </tr>
-              <!-- Lucas — Critical -->
-              <tr data-agent="lucas">
-                <td><div class="agent-info"><span class="agent-name">Lucas</span><span class="agent-role-text">Social monitor</span></div></td>
-                <td><div class="risk-chip risk-critical"><span class="risk-bar"></span><span class="risk-label">Critical</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-aws.png" class="app-logo-img" alt="AWS"><span class="app-plain-text">Discovered</span></div></td>
-                <td><span class="app-plain-text">Default</span></td>
-                <td><span class="tools-text">9 tools · <span class="tools-write">4 write</span></span></td>
-                <td><span class="group-chip">Ops</span></td>
-                <td><span class="owner-offboarded">Offboarded</span></td>
-                <td><span class="policy-dot policy-dot-none">Not assigned</span></td>
-              </tr>
-              <!-- Emma — High -->
-              <tr data-agent="emma">
-                <td><div class="agent-info"><span class="agent-name">Emma</span><span class="agent-role-text">Campaign tracker</span></div></td>
-                <td><div class="risk-chip risk-high"><span class="risk-bar"></span><span class="risk-label">High</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-google-cloud.png" class="app-logo-img" alt="Google Ads"><span class="app-plain-text">Managed</span></div></td>
-                <td><span class="app-plain-text">Default</span></td>
-                <td><span class="tools-text">6 tools · <span class="tools-write">2 write</span></span></td>
-                <td><span class="group-chip">Marketing</span></td>
-                <td><img src="../uploads/deployment-overview/avatar-emma.png" class="owner-photo" alt="Emma's owner"></td>
-                <td><span class="policy-dot policy-dot-draft">Draft</span></td>
-              </tr>
-              <!-- Noah — High -->
-              <tr data-agent="noah">
-                <td><div class="agent-info"><span class="agent-name">Noah</span><span class="agent-role-text">Content scheduler</span></div></td>
-                <td><div class="risk-chip risk-high"><span class="risk-bar"></span><span class="risk-label">High</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-azure.png" class="app-logo-img" alt="HubSpot"><span class="app-plain-text">Managed</span></div></td>
-                <td><span class="app-plain-text">Default</span></td>
-                <td><span class="tools-text">4 tools · <span class="tools-write">1 write</span></span></td>
-                <td><span class="group-chip">Marketing</span></td>
-                <td><img src="../uploads/deployment-overview/avatar-noah.png" class="owner-photo" alt="Noah's owner"></td>
-                <td><span class="policy-dot policy-dot-draft">Draft</span></td>
-              </tr>
-              <!-- Aria — High -->
-              <tr data-agent="aria">
-                <td><div class="agent-info"><span class="agent-name">Aria</span><span class="agent-role-text">Email automator</span></div></td>
-                <td><div class="risk-chip risk-high"><span class="risk-bar"></span><span class="risk-label">High</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-azure.png" class="app-logo-img" alt="Mailchimp"><span class="app-plain-text">Discovered</span></div></td>
-                <td><span class="app-plain-text">Default</span></td>
-                <td><span class="tools-text">7 tools · <span class="tools-write">2 write</span></span></td>
-                <td><span class="group-chip">Marketing</span></td>
-                <td><span class="owner-initials"><img src="../uploads/deployment-overview/avatar-bg-nb.svg" class="oi-bg" alt=""><img src="../uploads/deployment-overview/avatar-ring.svg" class="oi-ring" alt=""><span class="oi-text">NB</span></span></td>
-                <td><span class="policy-dot policy-dot-draft">Draft</span></td>
-              </tr>
-              <!-- Ella — Low -->
-              <tr data-agent="ella">
-                <td><div class="agent-info"><span class="agent-name">Ella</span><span class="agent-role-text">Analytics reader</span></div></td>
-                <td><div class="risk-chip risk-low"><span class="risk-bar"></span><span class="risk-label">Low</span></div></td>
-                <td><div class="app-cell"><img src="../uploads/deployment-overview/logo-google-cloud.png" class="app-logo-img" alt="Google Analytics"><span class="app-plain-text">Managed</span></div></td>
-                <td><span class="app-plain-text">Analytics RO</span></td>
-                <td><span class="tools-text">3 tools · <span style="color:#676879">0 write</span></span></td>
-                <td><span class="group-chip">Analytics</span></td>
-                <td><span class="owner-initials"><img src="../uploads/deployment-overview/avatar-bg-ta.svg" class="oi-bg" alt=""><img src="../uploads/deployment-overview/avatar-ring.svg" class="oi-ring" alt=""><span class="oi-text">TA</span></span></td>
-                <td><span class="policy-dot policy-dot-active">Active</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div><!-- /.table-container -->
+        <div class="genui-chart-card">
+          <div class="genui-chart-title">Amazon DSP — Argentina CPM</div>
+          <div class="genui-chart-desc">Nov 18–24, 2026 · Last 7 days</div>
+          <div class="genui-chart-svg-wrap" id="gchart-wrap">
+            <svg id="gchart-svg" viewBox="0 0 540 180" xmlns="http://www.w3.org/2000/svg" width="100%" style="display:block;cursor:crosshair">
+              <!-- Y grid lines -->
+              <line x1="44" y1="10" x2="530" y2="10" stroke="#f0f0f0" stroke-width="1"/>
+              <line x1="44" y1="47" x2="530" y2="47" stroke="#f0f0f0" stroke-width="1"/>
+              <line x1="44" y1="83" x2="530" y2="83" stroke="#f0f0f0" stroke-width="1"/>
+              <line x1="44" y1="120" x2="530" y2="120" stroke="#f0f0f0" stroke-width="1"/>
+              <line x1="44" y1="156" x2="530" y2="156" stroke="#f0f0f0" stroke-width="1"/>
+              <!-- Y axis labels -->
+              <text x="38" y="14" text-anchor="end" class="gchart-axis">$5.50</text>
+              <text x="38" y="51" text-anchor="end" class="gchart-axis">$5.00</text>
+              <text x="38" y="87" text-anchor="end" class="gchart-axis">$4.50</text>
+              <text x="38" y="124" text-anchor="end" class="gchart-axis">$4.00</text>
+              <text x="38" y="160" text-anchor="end" class="gchart-axis">$3.50</text>
+              <!-- X axis labels -->
+              <text x="44" y="176" text-anchor="middle" class="gchart-axis">Mon</text>
+              <text x="125" y="176" text-anchor="middle" class="gchart-axis">Tue</text>
+              <text x="206" y="176" text-anchor="middle" class="gchart-axis">Wed</text>
+              <text x="287" y="176" text-anchor="middle" class="gchart-axis">Thu</text>
+              <text x="368" y="176" text-anchor="middle" class="gchart-axis">Fri</text>
+              <text x="449" y="176" text-anchor="middle" class="gchart-axis">Sat</text>
+              <text x="530" y="176" text-anchor="middle" class="gchart-axis">Sun</text>
+              <!-- Area fill -->
+              <path d="M 44,111 C 60,107 93,93 125,92 C 157,91 174,108 206,104 C 238,100 255,85 287,71 C 319,57 336,39 368,36 C 400,33 417,46 449,55 C 481,64 514,74 530,79 L 530,156 L 44,156 Z" fill="#166534" fill-opacity="0.07"/>
+              <!-- Line -->
+              <path d="M 44,111 C 60,107 93,93 125,92 C 157,91 174,108 206,104 C 238,100 255,85 287,71 C 319,57 336,39 368,36 C 400,33 417,46 449,55 C 481,64 514,74 530,79" fill="none" stroke="#166534" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+              <!-- Hover crosshair (hidden by default) -->
+              <line id="gchart-xhair" x1="0" y1="10" x2="0" y2="156" stroke="#9699a6" stroke-width="1" stroke-dasharray="3,3" opacity="0" pointer-events="none"/>
+              <!-- Hover dot (hidden by default) -->
+              <circle id="gchart-hdot" cx="0" cy="0" r="5" fill="#166534" stroke="#fff" stroke-width="2" opacity="0" pointer-events="none"/>
+              <!-- Invisible hover overlay -->
+              <rect id="gchart-overlay" x="44" y="10" width="486" height="146" fill="rgba(0,0,0,0)" pointer-events="all"/>
+            </svg>
+            <div class="gchart-tooltip" id="gchart-tooltip">
+              <div class="gchart-tooltip-date" id="gchart-tt-date"></div>
+              <div class="gchart-tooltip-row">
+                <div class="gchart-tooltip-swatch"></div>
+                <span class="gchart-tooltip-label">CPM</span>
+                <span class="gchart-tooltip-val" id="gchart-tt-val"></span>
+              </div>
+            </div>
+          </div>
+          <div class="genui-chart-summary">Average $4.57 CPM — up 11% vs. the prior week. Friday peaked at $5.14.</div>
+        </div>
 
-        <!-- CTA 1 -->
+        <!-- CTA -->
         <div class="chat-action-block" id="cta-block-1">
           <div class="chat-recommended">
-            <strong>Recommended next step:</strong> Harden all 6 agents — 3 can be applied immediately, 3 will be flagged for manual review.
+            <strong>Want to dig deeper?</strong> I can break this down by placement type, compare to other LATAM markets, or pull the impression volume alongside CPM.
           </div>
           <div class="chat-action-rows">
             <div class="chat-action-row">
               <button class="chat-action-btn chat-action-btn-secondary" onclick="stepHardenAll()">
                 <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
-                Show me Mia's risks first
+                Compare to Brazil and Mexico
               </button>
               <button class="chat-action-btn chat-action-btn-primary" id="btn-harden-all" onclick="stepHardenAll()">
                 <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16" style="filter:brightness(0) invert(1)">
-                Review hardening plan
+                Break down by placement
               </button>
             </div>
           </div>
-          <div class="sources-row">
-            <span class="sources-label">Sources</span>
-            <span class="source-chip" data-source="HR Directory">HR Directory</span>
-            <span class="source-chip" data-source="Okta SSO">Okta SSO</span>
-            <span class="source-chip" data-source="Agent Registry">Agent Registry</span>
-            <span class="source-chip" data-source="App Catalog">App Catalog</span>
-          </div>
-          <div class="chat-action-feedback">
-            <button class="chat-feedback-btn" title="Helpful" onclick="this.classList.toggle('active-up')">
-              <img src="../uploads/deployment-overview/icon-thumbs-up.svg" alt="Helpful">
-            </button>
-            <button class="chat-feedback-btn" title="Not helpful" onclick="this.classList.toggle('active-down')">
-              <img src="../uploads/deployment-overview/icon-thumbs-up.svg" alt="Not helpful" style="transform:rotate(180deg)">
-            </button>
-          </div>
         </div>
+        <div class="chat-action-feedback">
+          <button class="chat-feedback-btn" title="Helpful" onclick="this.classList.toggle('active-up')">
+            <img src="../uploads/deployment-overview/icon-thumbs-up.svg" alt="Helpful">
+          </button>
+          <button class="chat-feedback-btn" title="Not helpful" onclick="this.classList.toggle('active-down')">
+            <img src="../uploads/deployment-overview/icon-thumbs-up.svg" alt="Not helpful" style="transform:rotate(180deg)">
+          </button>
+        </div>
+      </div>
       </div>
 
       <!-- AI block 3: hardening plan (after CTA 1) -->
@@ -1530,11 +1541,11 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   const PROC_STEPS = [
-    { icon: '../uploads/deployment-overview/icon-search.svg',      text: 'Scanning agents owned by Marketing',         startMs: 0,    runMs: 1400 },
-    { icon: '../uploads/deployment-overview/icon-versioning.svg',  text: 'Pulling app connections and SSO status',     startMs: 1600, runMs: 1200 },
-    { icon: '../uploads/deployment-overview/icon-checklist.svg',   text: 'Checking policy coverage per agent',         startMs: 3000, runMs: 1800 },
-    { icon: '../uploads/deployment-overview/icon-monday-doc.svg',  text: 'Verifying owner records against HR',         startMs: 5000, runMs: 2100 },
-    { icon: '../uploads/deployment-overview/icon-overview.svg',    text: 'Calculating risk scores and hardening plan', startMs: 7300, runMs: 1000 },
+    { icon: '../uploads/deployment-overview/icon-search.svg',      text: 'Querying Amazon DSP API for Argentina',      startMs: 0,    runMs: 1400 },
+    { icon: '../uploads/deployment-overview/icon-versioning.svg',  text: 'Pulling CPM data for Nov 18–24, 2026',       startMs: 1600, runMs: 1200 },
+    { icon: '../uploads/deployment-overview/icon-checklist.svg',   text: 'Filtering by geo: Argentina (AR)',           startMs: 3000, runMs: 1800 },
+    { icon: '../uploads/deployment-overview/icon-monday-doc.svg',  text: 'Calculating daily averages per placement',   startMs: 5000, runMs: 2100 },
+    { icon: '../uploads/deployment-overview/icon-overview.svg',    text: 'Comparing to prior week baseline',           startMs: 7300, runMs: 1000 },
   ];
   const TOTAL_MS = 8300;
 
@@ -1591,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', function() {
   setTimeout(() => {
     loaderImg.classList.remove('loader-spin');
     loaderImg.src = '../uploads/deployment-overview/icon-mark-done.svg';
-    thinkingTitle.textContent = 'Analyzed your marketing agents';
+    thinkingTitle.textContent = 'Retrieved CPM data for Argentina';
     thinkingCard.classList.add('done', 'is-collapsed');
 
     chevronImg.style.transform = 'rotate(-90deg)';
@@ -1603,15 +1614,6 @@ document.addEventListener('DOMContentLoaded', function() {
     block2.classList.add('fade-in');
 
     scrollToStart(block2);
-
-    // Animate table rows one by one
-    const rows = block2.querySelectorAll('.agent-table tbody tr');
-    rows.forEach((row, i) => {
-      setTimeout(() => {
-        row.classList.add('row-visible');
-        row.style.animationDelay = '0ms';
-      }, 120 + i * 110);
-    });
   }, TOTAL_MS);
 
   let thinkingExpanded = true;
@@ -2146,7 +2148,8 @@ document.addEventListener('DOMContentLoaded', function() {
     card.style.display = isClosed ? '' : 'none';
   };
 
-  document.getElementById('agent-table').addEventListener('click', function(e) {
+  var agentTable = document.getElementById('agent-table');
+  if (agentTable) agentTable.addEventListener('click', function(e) {
     const row = e.target.closest('tr[data-agent]');
     if (!row) return;
     const key = row.dataset.agent;
@@ -2167,6 +2170,73 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
 });
+
+// ── CHART INTERACTIVITY ───────────────────────────────────────────────────────
+(function() {
+  const POINTS = [
+    { x: 44,  y: 111, label: 'Mon, Nov 18', val: '$4.12' },
+    { x: 125, y: 92,  label: 'Tue, Nov 19', val: '$4.38' },
+    { x: 206, y: 104, label: 'Wed, Nov 20', val: '$4.21' },
+    { x: 287, y: 71,  label: 'Thu, Nov 21', val: '$4.67' },
+    { x: 368, y: 36,  label: 'Fri, Nov 22', val: '$5.14' },
+    { x: 449, y: 55,  label: 'Sat, Nov 23', val: '$4.89' },
+    { x: 530, y: 79,  label: 'Sun, Nov 24', val: '$4.55' },
+  ];
+
+  var svg      = document.getElementById('gchart-svg');
+  var overlay  = document.getElementById('gchart-overlay');
+  var xhair    = document.getElementById('gchart-xhair');
+  var hdot     = document.getElementById('gchart-hdot');
+  var tooltip  = document.getElementById('gchart-tooltip');
+  var ttDate   = document.getElementById('gchart-tt-date');
+  var ttVal    = document.getElementById('gchart-tt-val');
+
+  if (!svg || !overlay) return;
+
+  function svgX(e) {
+    var rect = svg.getBoundingClientRect();
+    var vb   = svg.viewBox.baseVal;
+    return (e.clientX - rect.left) / rect.width * vb.width;
+  }
+
+  function nearest(mx) {
+    return POINTS.reduce(function(best, p) {
+      return Math.abs(p.x - mx) < Math.abs(best.x - mx) ? p : best;
+    }, POINTS[0]);
+  }
+
+  overlay.addEventListener('mousemove', function(e) {
+    var mx = svgX(e);
+    var p  = nearest(mx);
+
+    xhair.setAttribute('x1', p.x);
+    xhair.setAttribute('x2', p.x);
+    xhair.setAttribute('opacity', '1');
+
+    hdot.setAttribute('cx', p.x);
+    hdot.setAttribute('cy', p.y);
+    hdot.setAttribute('opacity', '1');
+
+    ttDate.textContent = p.label;
+    ttVal.textContent  = p.val;
+
+    // Position tooltip relative to svg-wrap
+    var svgRect  = svg.getBoundingClientRect();
+    var wrapRect = tooltip.parentElement.getBoundingClientRect();
+    var pxX      = svgRect.left + (p.x / svg.viewBox.baseVal.width) * svgRect.width - wrapRect.left;
+    var pxY      = svgRect.top  + (p.y / svg.viewBox.baseVal.height) * svgRect.height - wrapRect.top;
+
+    tooltip.style.left = pxX + 'px';
+    tooltip.style.top  = (pxY - tooltip.offsetHeight - 12) + 'px';
+    tooltip.classList.add('visible');
+  });
+
+  overlay.addEventListener('mouseleave', function() {
+    xhair.setAttribute('opacity', '0');
+    hdot.setAttribute('opacity', '0');
+    tooltip.classList.remove('visible');
+  });
+})();
 </script>
 
 </body>
