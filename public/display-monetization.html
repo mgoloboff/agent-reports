@@ -600,6 +600,8 @@
     }
 
     .td-text { color: #111827; font-weight: 400; }
+    .td-country { display: flex; align-items: center; gap: 6px; color: #111827; font-weight: 400; }
+    .td-country .flag { font-size: 15px; line-height: 1; flex-shrink: 0; }
 
     .cell-metric {
       display: flex;
@@ -1227,7 +1229,7 @@
             <thead>
               <tr>
                 <th style="min-width:110px">Winning Bidder</th>
-                <th style="min-width:110px">County</th>
+                <th style="min-width:120px">Country</th>
                 <th style="min-width:120px">Demand Owner</th>
                 <th style="min-width:150px">Sessions</th>
                 <th style="min-width:140px">New Session</th>
@@ -1305,7 +1307,7 @@
               <!-- Data Rows -->
               <tr class="data-row" data-investigate="agent-hardening.html">
                 <td class="td-text">Amazon</td>
-                <td class="td-text">Cook County</td>
+                <td><div class="td-country"><span class="flag">🇺🇸</span>United States</div></td>
                 <td class="td-text">Amazon DSP</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>24,850</span></div><div class="badge badge-green">(+9.13%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>9,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1319,7 +1321,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">minute</td>
-                <td class="td-text">Los Angeles</td>
+                <td><div class="td-country"><span class="flag">🇦🇷</span>Argentina</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>8,760</span></div><div class="badge badge-neutral">(-0.53%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>15,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1333,7 +1335,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">minute</td>
-                <td class="td-text">Harris County</td>
+                <td><div class="td-country"><span class="flag">🇬🇧</span>United Kingdom</div></td>
                 <td class="td-text">minute</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>6,430</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>19,870</span></div><div class="badge badge-green">(+14.3%)</div></div></td>
@@ -1347,7 +1349,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">minute</td>
-                <td class="td-text">King County</td>
+                <td><div class="td-country"><span class="flag">🇩🇪</span>Germany</div></td>
                 <td class="td-text">GAM- Dynamic A...</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>12,340</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>7,890</span></div><div class="badge badge-neutral">(-0.78%)</div></div></td>
@@ -1361,7 +1363,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">Appnexus</td>
-                <td class="td-text">Maricopa</td>
+                <td><div class="td-country"><span class="flag">🇫🇷</span>France</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>16,780</span></div><div class="badge badge-red">(-10.4%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>9,450</span></div><div class="badge badge-neutral">(-0.62%)</div></div></td>
@@ -1375,7 +1377,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">Appnexus</td>
-                <td class="td-text">Wayne County</td>
+                <td><div class="td-country"><span class="flag">🇧🇷</span>Brazil</div></td>
                 <td class="td-text">Xandr</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>8,920</span></div><div class="badge badge-neutral">(—)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>14,560</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1389,7 +1391,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">tripleft</td>
-                <td class="td-text">Clark County</td>
+                <td><div class="td-country"><span class="flag">🇨🇦</span>Canada</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>31,450</span></div><div class="badge badge-green">(+16.8%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-up">↑</span><span>18,760</span></div><div class="badge badge-green">(+6.52%)</div></div></td>
@@ -1403,7 +1405,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">tripleft</td>
-                <td class="td-text">San Diego</td>
+                <td><div class="td-country"><span class="flag">🇦🇺</span>Australia</div></td>
                 <td class="td-text">tripleft</td>
                 <td><div class="cell-metric"><div class="metric-value"><span class="arrow-down">↓</span><span>11,340</span></div><div class="badge badge-neutral">(-0.27%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>8,760</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
@@ -1417,7 +1419,7 @@
               </tr>
               <tr class="data-row">
                 <td class="td-text">adyoulike</td>
-                <td class="td-text">Broward County</td>
+                <td><div class="td-country"><span class="flag">🇯🇵</span>Japan</div></td>
                 <td class="td-text">adyoulike</td>
                 <td><div class="cell-metric"><div class="metric-value"><span>7,890</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
                 <td><div class="cell-metric"><div class="metric-value"><span>13,450</span></div><div class="badge badge-neutral">(+0%)</div></div></td>
