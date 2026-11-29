@@ -79,6 +79,12 @@
         ],
         "createdAt": "2026-11-29T20:06:03.856Z",
         "reason": "attribution unknown — pre-existing; SVG labels + legend is standard data viz pattern, repetition is intentional"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T20:41:13.792Z",
+        "reason": "pre-existing font choice from LEADS design system"
       }
     ]
   }
