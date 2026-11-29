@@ -10,6 +10,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
+  html { overflow: hidden; }
   body {
     background: #fff;
     font-family: 'Figtree', system-ui, sans-serif;
@@ -126,7 +127,7 @@
   /* ── CHAT AREA ── */
   .chat-area {
     display: flex; flex-direction: column; gap: 16px;
-    flex: 1; min-height: 0; padding: 24px 20% 16px;
+    flex: 1; min-height: 0; padding: 24px max(20%, calc(50% - 410px)) 16px;
     overflow-y: auto; position: relative; z-index: 1;
     scroll-behavior: smooth;
   }
@@ -548,7 +549,7 @@
     border-left: 1px solid #e0e3ee;
     border-radius: 0;
     box-shadow: -8px 0 32px 0 rgba(20,24,48,0.10), -2px 0 8px 0 rgba(20,24,48,0.06);
-    transform: translateX(100%);
+    transform: translateX(calc(100% + 2px));
     transition: transform 260ms cubic-bezier(0.22,1,0.36,1), box-shadow 260ms ease;
     display: flex; flex-direction: column;
     z-index: 10;
@@ -640,7 +641,7 @@
   .agent-table tbody tr.row-selected td { background: #EEF5FF; }
 
   /* ── PROMPT BAR ── */
-  .prompt-wrap { padding: 0 20% 8px; flex-shrink: 0; position: relative; z-index: 1; }
+  .prompt-wrap { padding: 0 max(20%, calc(50% - 410px)) 8px; flex-shrink: 0; position: relative; z-index: 1; }
   .prompt-box {
     background: #fff; border: 1px solid #d0d4e4; border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.06);
@@ -1013,7 +1014,7 @@
               </button>
               <button class="chat-action-btn chat-action-btn-primary" id="btn-harden-all" onclick="stepHardenAll()">
                 <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16" style="filter:brightness(0) invert(1)">
-                Break down by placement
+                Which placements drove it?
               </button>
             </div>
           </div>
@@ -1027,7 +1028,6 @@
           </button>
         </div>
       </div>
-      </div>
 
       <!-- AI block 3: hardening plan (after CTA 1) -->
       <div class="hidden" id="ai-block-3-user">
@@ -1035,174 +1035,54 @@
           <div class="avatar-wrap">
             <img src="../uploads/deployment-overview/avatar-1.png" alt="User" width="32" height="32">
           </div>
-          <div class="user-bubble">Review hardening plan</div>
+          <div class="user-bubble">Which placements drove it?</div>
         </div>
       </div>
 
       <div class="hidden" id="ai-block-3">
         <div class="ai-response fade-in">
-          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Here's the hardening plan. I can apply policies immediately to <strong>3 eligible agents</strong>. The other 3 need manual review before changes can be made.</span></p>
+          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Mobile In-Feed drove almost all of it — specifically the <strong>Audience Targeted</strong> segment. The other placements barely moved.</span></p>
 
-          <div class="plan-section">
-            <div class="plan-section-title">3 Eligible — ready to apply</div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Emma<span class="plan-item-role">Campaign tracker</span></span><span class="plan-item-reason">Apply MFA enforcement + restrict Google Ads write scope to approved lists</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Write access</span>
-                      <span class="plan-change-preview-rationale">Agent has admin-level write access to ad platform</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">write+admin</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">read-only · approved-lists</span>
-                    </div>
-                  </div>
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Authentication</span>
-                      <span class="plan-change-preview-rationale">No MFA enforced on API credentials</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">None</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">MFA enforced</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">Okta Scopes API · Agent Registry</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Noah<span class="plan-item-role">Content scheduler</span></span><span class="plan-item-reason">Apply MFA enforcement + limit HubSpot access to read-only for non-deal records</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">CRM access</span>
-                      <span class="plan-change-preview-rationale">Agent has full access including sensitive deal records</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">full-access</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">read-only (non-deal)</span>
-                    </div>
-                  </div>
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Authentication</span>
-                      <span class="plan-change-preview-rationale">No MFA enforced on API credentials</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">None</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">MFA enforced</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">Okta Scopes API · Agent Registry</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Ella<span class="plan-item-role">Analytics reader</span></span><span class="plan-item-reason">Already has active policy — refresh token rotation schedule to 30 days</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Session length</span>
-                      <span class="plan-change-preview-rationale">Credentials set to expire every 90 days — above policy limit</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">90 days</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">30 days</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">IAM Policy Engine</span>
-                  </div>
-                </div>
-              </div>
+          <!-- Main finding callout -->
+          <div class="cpm-callout" style="display:flex;align-items:flex-start;gap:12px;background:rgba(249,115,22,0.10);border-radius:6px;padding:12px;margin-bottom:12px;">
+            <span style="display:inline-flex;width:32px;height:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:6px;background:rgba(249,115,22,0.15);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </span>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
+              <p style="font-size:15px;line-height:1.3;font-weight:500;color:#1f2937;margin:0;">Mobile In-Feed → Audience Targeted</p>
+              <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0;">$2.50 → $3.80 this week &nbsp;·&nbsp; <strong style="color:#374151;font-weight:600;">+$1.30 CPM (+52%)</strong><br>The 3 new DSP buyers competed mainly here — this single segment accounts for most of the overall +11%.</p>
             </div>
           </div>
 
-          <div class="plan-section">
-            <div class="plan-section-title">3 Blocked — requires manual review</div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Lucas<span class="plan-item-role">Social monitor</span></span><span class="plan-item-reason">Owner was offboarded — no active owner to approve policy changes</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-assign" onclick="event.stopPropagation()">Assign new owner →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Owner</span><span class="plan-detail-val">Daniel S. · offboarded Oct 12, 2026</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Blocker</span><span class="plan-detail-val">active owner required to authorize policy changes</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">HR Directory</span></div>
-              </div>
+          <!-- Secondary findings -->
+          <div class="cpm-secondary" style="margin-bottom:16px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
+              <span style="font-size:12px;color:#374151;line-height:1.5;"><strong>CTV → Audience Targeted</strong> also moved — $3.00 → $3.30, +$0.30 (+10%). Same demand pressure, smaller magnitude.</span>
             </div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Aria<span class="plan-item-role">Email automator</span></span><span class="plan-item-reason">App was discovered (not provisioned) — Mailchimp access must be reviewed first</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-catalog" onclick="event.stopPropagation()">Review in App Catalog →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">App</span><span class="plan-detail-val">Mailchimp · status: Discovered (Shadow IT)</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Detected</span><span class="plan-detail-val">Oct 5, 2026 via catalog scan</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">App Catalog</span></div>
-              </div>
-            </div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Mia<span class="plan-item-role">Lead qualifier</span></span><span class="plan-item-reason">No HR record found — identity cannot be verified before hardening Salesforce access</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-resolve" onclick="event.stopPropagation()">Resolve identity gap →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Identity</span><span class="plan-detail-val">no Workday HR record found</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Last checked</span><span class="plan-detail-val">Oct 29, 2026</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">HR Directory · Workday</span></div>
-              </div>
+            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
+              <span style="font-size:12px;color:#9ca3af;line-height:1.5;"><strong style="color:#6b7280;">Desktop Display</strong> — flat across all segments. Not a factor in this spike.</span>
             </div>
           </div>
 
-          <!-- CTA 2 -->
-          <div class="chat-action-block" id="cta-block-2">
-            <div class="chat-recommended">
-              <strong>Recommended next step:</strong> Apply hardening to the 3 eligible agents now and flag the rest for your security team.
-            </div>
+          <!-- CTA 2 with follow-up actions -->
+          <div class="chat-action-block" id="cta-block-placement">
             <div class="chat-action-rows">
               <div class="chat-action-row">
                 <button class="chat-action-btn chat-action-btn-secondary">
                   <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
-                  Export report
+                  Set alert for this placement
                 </button>
-                <button class="chat-action-btn chat-action-btn-primary" id="btn-apply" onclick="stepApply()">
-                  <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16" style="filter:brightness(0) invert(1)">
-                  Apply to 3 eligible now
+                <button class="chat-action-btn chat-action-btn-secondary">
+                  <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
+                  Compare to Brazil &amp; Mexico
+                </button>
+                <button class="chat-action-btn chat-action-btn-secondary">
+                  <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
+                  Export finding
                 </button>
               </div>
-            </div>
-            <div class="sources-row" id="block3-sources">
-              <span class="sources-label">Sources</span>
-              <span class="source-chip" data-source="IAM Policy Engine">IAM Policy Engine</span>
-              <span class="source-chip" data-source="Okta Scopes API">Okta Scopes API</span>
-              <span class="source-chip" data-source="Agent Registry">Agent Registry</span>
             </div>
             <div class="chat-action-feedback">
               <button class="chat-feedback-btn" title="Helpful" onclick="this.classList.toggle('active-up')">
@@ -1687,7 +1567,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="loader-icon">
               <img class="loader-spin" id="proc-loader" src="../uploads/deployment-overview/icon-loader.svg" alt="" width="16" height="16">
             </div>
-            <span class="thinking-title" id="proc-title">Reviewing hardening plan...</span>
+            <span class="thinking-title" id="proc-title">Analyzing placement-level CPM...</span>
           </div>
           <div class="chevron-icon">
             <img src="../uploads/deployment-overview/icon-chevron-down.svg" alt="" width="20" height="20" id="proc-chevron-img">
@@ -1707,12 +1587,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     const HARDEN_STEPS = [
-      { icon: '../uploads/deployment-overview/icon-shield.svg',       text: 'Checking MFA status across Emma, Noah, and Ella…',   startMs: 450,  runMs: 1350 },
-      { icon: '../uploads/deployment-overview/icon-lock-keyhole.svg', text: 'Evaluating write permissions against approved scopes…', startMs: 1900, runMs: 1200 },
-      { icon: '../uploads/deployment-overview/icon-versioning.svg',   text: 'Reviewing token expiry schedules…',                  startMs: 3200, runMs: 1100 },
-      { icon: '../uploads/deployment-overview/icon-mark-done.svg',    text: 'Identifying agents that need manual review…',        startMs: 4400, runMs: 1300 },
+      { icon: '../uploads/deployment-overview/icon-shield.svg',       text: 'Querying placement-level CPM data for Nov 11–24…',      startMs: 400,  runMs: 1200 },
+      { icon: '../uploads/deployment-overview/icon-lock-keyhole.svg', text: 'Segmenting by inventory type…',                        startMs: 1700, runMs: 1000 },
+      { icon: '../uploads/deployment-overview/icon-versioning.svg',   text: 'Comparing to prior-week baseline…',                    startMs: 2800, runMs: 1100 },
+      { icon: '../uploads/deployment-overview/icon-mark-done.svg',    text: 'Identifying top contributors to CPM shift…',           startMs: 4000, runMs: 1200 },
     ];
-    const HARDEN_TOTAL = 5900;
+    const HARDEN_TOTAL = 5400;
 
     const procBody = document.getElementById('proc-body');
 
@@ -1736,7 +1616,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(() => {
       const card = document.getElementById('proc-card');
       card.classList.add('done', 'is-collapsed');
-      document.getElementById('proc-title').textContent = 'Hardening applied';
+      document.getElementById('proc-title').textContent = 'Analysis complete';
       const loader = document.getElementById('proc-loader');
       loader.classList.remove('loader-spin');
       loader.src = '../uploads/deployment-overview/icon-mark-done.svg';
@@ -1768,43 +1648,22 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const desc      = block3.querySelector('.ai-description');
-      const sources   = block3.querySelector('#block3-sources');
-      const sections  = block3.querySelectorAll('.plan-section');
-      const sec0title = sections[0]?.querySelector('.plan-section-title');
-      const sec1title = sections[1]?.querySelector('.plan-section-title');
-      const items     = block3.querySelectorAll('.plan-item');
+      const callout   = block3.querySelector('.cpm-callout');
+      const secondary = block3.querySelector('.cpm-secondary');
       const cta       = block3.querySelector('.chat-action-block');
 
-      // Pre-hide elements that need to stream in (plan-items already opacity:0 via CSS)
-      [desc, sec0title, sec1title, cta, sources].forEach(el => {
+      [desc, callout, secondary, cta].forEach(el => {
         if (!el) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(7px)';
-        el.style.transition = 'opacity 300ms ease, transform 300ms cubic-bezier(0.22,1,0.36,1)';
+        el.style.transition = 'opacity 350ms ease, transform 350ms cubic-bezier(0.22,1,0.36,1)';
       });
 
       let t = 120;
-      streamEl(desc, t);       t += 480;
-      streamEl(sec0title, t);  t += 320;
-      // 3 eligible items
-      for (let i = 0; i < 3; i++) {
-        const item = items[i];
-        if (!item) continue;
-        setTimeout((el => () => { el.classList.add('visible'); })(item), t);
-        t += 340;
-      }
-      t += 240;
-      streamEl(sec1title, t);  t += 320;
-      // 3 blocked items
-      for (let i = 3; i < 6; i++) {
-        const item = items[i];
-        if (!item) continue;
-        setTimeout((el => () => { el.classList.add('visible'); })(item), t);
-        t += 340;
-      }
-      t += 280;
-      streamEl(cta, t);        t += 400;
-      streamEl(sources, t);
+      streamEl(desc, t);     t += 480;
+      streamEl(callout, t);  t += 580;
+      streamEl(secondary, t); t += 450;
+      streamEl(cta, t);
 
     }, HARDEN_TOTAL + 600);
   };
