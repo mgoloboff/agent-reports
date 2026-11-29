@@ -1615,10 +1615,9 @@
   document.getElementById('chatInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (this.value.trim()) {
-        var q = encodeURIComponent(this.value.trim());
-        var ctx = encodeURIComponent(selectedText);
-        try { sessionStorage.setItem('ah_question', this.value.trim()); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
+      var query = this.value.trim() || suggestionInner.textContent.trim();
+      if (query) {
+        try { sessionStorage.setItem('ah_question', query); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
         window.location.href = '/agent-hardening.html';
       }
     } else if (e.key === 'Escape') {
