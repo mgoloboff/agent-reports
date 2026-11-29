@@ -790,6 +790,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 14px 10px;
+      position: relative;
     }
     .action-bar.chat-mode .chat-input-row { display: flex; }
     .chat-input {
@@ -806,6 +807,26 @@
       line-height: 1.5;
     }
     .chat-input::placeholder { color: rgba(28,40,51,0.35); }
+    .chat-input:focus::placeholder { color: transparent; }
+    .chat-suggestion {
+      position: absolute;
+      pointer-events: none;
+      font-size: 13.5px;
+      font-family: 'Inter', sans-serif;
+      color: rgba(28,40,51,0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 1.5;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .chat-suggestion::after {
+      content: '|';
+      opacity: 1;
+      animation: blink-caret 0.75s step-end infinite;
+    }
+    @keyframes blink-caret { 50% { opacity: 0; } }
     .chat-icon-btn {
       width: 28px; height: 28px;
       display: flex; align-items: center; justify-content: center;
@@ -1457,7 +1478,8 @@
   </div>
   <div class="chat-quote" id="chatQuote"></div>
   <div class="chat-input-row">
-    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Investigate..."></textarea>
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask agent..."></textarea>
+    <div class="chat-suggestion" id="chatSuggestion" style="display:none;"></div>
   </div>
 </div>
 <script>
@@ -1534,6 +1556,40 @@
       btn.style.setProperty('--mx', x);
       btn.style.setProperty('--my', y);
     });
+  });
+
+  var SUGGESTION_TEXT = 'What was the CPM last week in Argentina on Amazon?';
+  var suggestionEl = document.getElementById('chatSuggestion');
+  var typingTimer = null;
+  var typingIdx = 0;
+
+  function startTyping() {
+    if (document.getElementById('chatInput').value.length > 0) return;
+    typingIdx = 0;
+    suggestionEl.textContent = '';
+    suggestionEl.style.display = 'block';
+    function typeNext() {
+      if (typingIdx <= SUGGESTION_TEXT.length && document.getElementById('chatInput').value.length === 0) {
+        suggestionEl.textContent = SUGGESTION_TEXT.slice(0, typingIdx);
+        typingIdx++;
+        typingTimer = setTimeout(typeNext, 38);
+      }
+    }
+    typeNext();
+  }
+
+  function stopTyping() {
+    clearTimeout(typingTimer);
+    suggestionEl.style.display = 'none';
+    suggestionEl.textContent = '';
+    typingIdx = 0;
+  }
+
+  document.getElementById('chatInput').addEventListener('focus', startTyping);
+  document.getElementById('chatInput').addEventListener('blur', stopTyping);
+  document.getElementById('chatInput').addEventListener('input', function() {
+    if (this.value.length > 0) stopTyping();
+    else startTyping();
   });
 
   document.getElementById('chatInput').addEventListener('keydown', function(e) {
