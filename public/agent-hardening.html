@@ -1041,174 +1041,47 @@
 
       <div class="hidden" id="ai-block-3">
         <div class="ai-response fade-in">
-          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Here's the CPM breakdown by placement and inventory segment — <strong>Nov 11–17 vs Nov 18–24</strong>. Mobile In-Feed is the main story.</span></p>
+          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Mobile In-Feed drove almost all of it — specifically the <strong>Audience Targeted</strong> segment. The other placements barely moved.</span></p>
 
-          <!-- CPM Stacked Bar Chart -->
-          <div class="rel-card" style="padding:20px 24px 16px;margin-bottom:16px;">
-            <div class="rel-title">CPM by Placement &amp; Inventory Segment</div>
-            <div class="rel-desc">Nov 11–17 vs Nov 18–24, 2026 · Amazon DSP · Argentina</div>
-            <div class="rel-canvas" style="margin-top:16px;">
-              <svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;overflow:visible;display:block">
-                <!-- Grid -->
-                <line x1="80" y1="240" x2="630" y2="240" stroke="#d1d5db" stroke-width="1"/>
-                <line x1="80" y1="209" x2="630" y2="209" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="80" y1="177" x2="630" y2="177" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="80" y1="146" x2="630" y2="146" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="80" y1="114" x2="630" y2="114" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="80" y1="83" x2="630" y2="83" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="80" y1="52" x2="630" y2="52" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
-                <!-- Y-axis labels -->
-                <text x="72" y="244" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$0</text>
-                <text x="72" y="213" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$1</text>
-                <text x="72" y="181" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$2</text>
-                <text x="72" y="150" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$3</text>
-                <text x="72" y="118" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$4</text>
-                <text x="72" y="87" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$5</text>
-                <text x="72" y="56" text-anchor="end" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">$6</text>
-                <!-- Group tick marks -->
-                <line x1="80" y1="240" x2="80" y2="244" stroke="#d1d5db" stroke-width="1"/>
-                <line x1="220" y1="240" x2="220" y2="244" stroke="#d1d5db" stroke-width="1"/>
-                <line x1="360" y1="240" x2="360" y2="244" stroke="#d1d5db" stroke-width="1"/>
-                <line x1="500" y1="240" x2="500" y2="244" stroke="#d1d5db" stroke-width="1"/>
-                <line x1="630" y1="240" x2="630" y2="244" stroke="#d1d5db" stroke-width="1"/>
-
-                <!-- GROUP 1: Mobile In-Feed (center=150, prev x=103, curr x=157) -->
-                <!-- Prev bar: Remnant y=231 h=9, RON y=196 h=35, Ctx y=180 h=16, Aud y=101 h=79 -->
-                <rect x="103" y="231" width="40" height="9" fill="#e2e8f0"/>
-                <rect x="103" y="196" width="40" height="35" fill="#bfdbfe"/>
-                <rect x="103" y="180" width="40" height="16" fill="#bbf7d0"/>
-                <rect x="103" y="101" width="40" height="79" fill="#c7d2fe" rx="2"/>
-                <!-- Curr bar: Remnant y=231 h=9, RON y=196 h=35, Ctx y=180 h=16, Aud y=61 h=119 -->
-                <rect x="157" y="231" width="40" height="9" fill="#94a3b8"/>
-                <rect x="157" y="196" width="40" height="35" fill="#60a5fa"/>
-                <rect x="157" y="180" width="40" height="16" fill="#34d399"/>
-                <rect x="157" y="61" width="40" height="119" fill="#6366f1" rx="2"/>
-                <!-- Highlight ring on In-Feed Aud curr (key driver) -->
-                <rect x="155.5" y="59.5" width="43" height="121" fill="none" stroke="#4338ca" stroke-width="1.5" rx="3" opacity="0.65"/>
-                <!-- +$1.3 annotation to right -->
-                <text x="206" y="121" font-size="11" fill="#4338ca" font-weight="600" font-family="Inter,sans-serif">+$1.3</text>
-                <line x1="204" y1="119" x2="197" y2="119" stroke="#4338ca" stroke-width="0.9" opacity="0.6"/>
-                <!-- +30% delta above curr bar -->
-                <text x="177" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter,sans-serif">+30%</text>
-
-                <!-- GROUP 2: Interstitial (center=290, prev x=243, curr x=297) -->
-                <!-- Prev: Rem y=234 h=6, RON y=206 h=28, Ctx y=193 h=13, Aud y=136 h=57 -->
-                <rect x="243" y="234" width="40" height="6" fill="#e2e8f0"/>
-                <rect x="243" y="206" width="40" height="28" fill="#bfdbfe"/>
-                <rect x="243" y="193" width="40" height="13" fill="#bbf7d0"/>
-                <rect x="243" y="136" width="40" height="57" fill="#c7d2fe" rx="2"/>
-                <!-- Curr: Rem y=234 h=6, RON y=204 h=30, Ctx y=191 h=13, Aud y=125 h=66 -->
-                <rect x="297" y="234" width="40" height="6" fill="#94a3b8"/>
-                <rect x="297" y="204" width="40" height="30" fill="#60a5fa"/>
-                <rect x="297" y="191" width="40" height="13" fill="#34d399"/>
-                <rect x="297" y="125" width="40" height="66" fill="#6366f1" rx="2"/>
-                <!-- +11% delta -->
-                <text x="317" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706" font-family="Inter,sans-serif">+11%</text>
-
-                <!-- GROUP 3: Desktop Display (center=430, prev x=383, curr x=437) -->
-                <!-- Prev: Rem y=234 h=6, RON y=212 h=22, Ctx y=203 h=9, Aud y=159 h=44 -->
-                <rect x="383" y="234" width="40" height="6" fill="#e2e8f0"/>
-                <rect x="383" y="212" width="40" height="22" fill="#bfdbfe"/>
-                <rect x="383" y="203" width="40" height="9" fill="#bbf7d0"/>
-                <rect x="383" y="159" width="40" height="44" fill="#c7d2fe" rx="2"/>
-                <!-- Curr: Rem y=234 h=6, RON y=211 h=23, Ctx y=202 h=9, Aud y=155 h=47 -->
-                <rect x="437" y="234" width="40" height="6" fill="#94a3b8"/>
-                <rect x="437" y="211" width="40" height="23" fill="#60a5fa"/>
-                <rect x="437" y="202" width="40" height="9" fill="#34d399"/>
-                <rect x="437" y="155" width="40" height="47" fill="#6366f1" rx="2"/>
-                <!-- +5% delta -->
-                <text x="457" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#6b7280" font-family="Inter,sans-serif">+5%</text>
-
-                <!-- GROUP 4: CTV (center=570, prev x=523, curr x=577) -->
-                <!-- Prev: Rem y=231 h=9, RON y=187 h=44, Ctx y=168 h=19, Aud y=74 h=94 -->
-                <rect x="523" y="231" width="40" height="9" fill="#e2e8f0"/>
-                <rect x="523" y="187" width="40" height="44" fill="#bfdbfe"/>
-                <rect x="523" y="168" width="40" height="19" fill="#bbf7d0"/>
-                <rect x="523" y="74" width="40" height="94" fill="#c7d2fe" rx="2"/>
-                <!-- Curr: Rem y=229 h=11, RON y=182 h=47, Ctx y=162 h=20, Aud y=58 h=104 -->
-                <rect x="577" y="229" width="40" height="11" fill="#94a3b8"/>
-                <rect x="577" y="182" width="40" height="47" fill="#60a5fa"/>
-                <rect x="577" y="162" width="40" height="20" fill="#34d399"/>
-                <rect x="577" y="58" width="40" height="104" fill="#6366f1" rx="2"/>
-                <!-- +9% delta -->
-                <text x="597" y="49" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706" font-family="Inter,sans-serif">+9%</text>
-
-                <!-- Sub-labels: Prev / Curr -->
-                <text x="123" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
-                <text x="177" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
-                <text x="263" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
-                <text x="317" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
-                <text x="403" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
-                <text x="457" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
-                <text x="543" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
-                <text x="597" y="248" text-anchor="middle" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
-
-                <!-- X-axis placement labels -->
-                <text x="150" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Mobile</text>
-                <text x="150" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">In-Feed</text>
-                <text x="290" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Mobile</text>
-                <text x="290" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Interstitial</text>
-                <text x="430" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Desktop</text>
-                <text x="430" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Display</text>
-                <text x="570" y="268" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">CTV</text>
-              </svg>
-            </div>
-            <!-- Legend -->
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;flex-wrap:wrap;gap:10px;">
-              <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#6366f1;flex-shrink:0;display:inline-block"></span>Audience Targeted</span>
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#60a5fa;flex-shrink:0;display:inline-block"></span>Run of Network</span>
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#34d399;flex-shrink:0;display:inline-block"></span>Contextual</span>
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#94a3b8;flex-shrink:0;display:inline-block"></span>Remnant</span>
-              </div>
-              <div style="display:flex;gap:10px;">
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af"><span style="width:14px;height:8px;border-radius:1px;background:#c7d2fe;flex-shrink:0;display:inline-block"></span>Nov 11–17</span>
-                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af"><span style="width:14px;height:8px;border-radius:1px;background:#6366f1;flex-shrink:0;display:inline-block"></span>Nov 18–24</span>
+          <!-- Main finding callout -->
+          <div class="cpm-callout" style="background:#fffbeb;border:1px solid #fde68a;border-left:3px solid #f59e0b;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px" xmlns="http://www.w3.org/2000/svg"><path d="M8 2L14 13H2L8 2Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3" stroke-linejoin="round"/><rect x="7.3" y="6.5" width="1.4" height="3.5" rx="0.7" fill="#d97706"/><circle cx="8" cy="11.3" r="0.75" fill="#d97706"/></svg>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#1f2937;margin-bottom:4px;">Mobile In-Feed → Audience Targeted</div>
+                <div style="font-size:12px;color:#6b7280;line-height:1.6;">$2.50 → $3.80 this week &nbsp;·&nbsp; <strong style="color:#374151">+$1.30 CPM (+52%)</strong><br>The 3 new DSP buyers competed mainly here — this single segment accounts for most of the overall +11%.</div>
               </div>
             </div>
           </div>
 
-          <!-- Key findings -->
-          <div class="cpm-findings-box" style="border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:16px;background:#fafafa;">
-            <div style="font-size:11px;font-weight:600;color:#6b7280;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:10px;">Key contributors to the +11% CPM spike</div>
-            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fef2f2;border-radius:7px;margin-bottom:7px;">
-              <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0;display:inline-block"></span>
-              <div style="flex:1;min-width:0;">
-                <span style="font-size:13px;font-weight:600;color:#1f2937;display:block;">Mobile In-Feed → Audience Targeted</span>
-                <span style="font-size:12px;color:#6b7280;">$2.50 → $3.80 &nbsp;·&nbsp; +$1.30 &nbsp;·&nbsp; +52%</span>
-              </div>
-              <span style="font-size:10px;font-weight:600;color:#dc2626;background:#fee2e2;border-radius:4px;padding:2px 7px;flex-shrink:0;white-space:nowrap;">Top driver</span>
+          <!-- Secondary findings -->
+          <div class="cpm-secondary" style="margin-bottom:16px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
+              <span style="font-size:12px;color:#374151;line-height:1.5;"><strong>CTV → Audience Targeted</strong> also moved — $3.00 → $3.30, +$0.30 (+10%). Same demand pressure, smaller magnitude.</span>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fffbeb;border-radius:7px;margin-bottom:7px;">
-              <span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;flex-shrink:0;display:inline-block"></span>
-              <div style="flex:1;min-width:0;">
-                <span style="font-size:13px;font-weight:600;color:#1f2937;display:block;">CTV → Audience Targeted</span>
-                <span style="font-size:12px;color:#6b7280;">$3.00 → $3.30 &nbsp;·&nbsp; +$0.30 &nbsp;·&nbsp; +10%</span>
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;">
-              <span style="width:8px;height:8px;border-radius:50%;background:#d1d5db;flex-shrink:0;display:inline-block"></span>
-              <div style="flex:1;min-width:0;">
-                <span style="font-size:13px;font-weight:500;color:#6b7280;display:block;">Desktop Display</span>
-                <span style="font-size:12px;color:#9ca3af;">All segments flat &nbsp;·&nbsp; +5% total</span>
-              </div>
+            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
+              <span style="font-size:12px;color:#9ca3af;line-height:1.5;"><strong style="color:#6b7280;">Desktop Display</strong> — flat across all segments. Not a factor in this spike.</span>
             </div>
           </div>
 
-          <!-- CTA 2 -->
+          <!-- CTA 2 with follow-up chips -->
           <div class="chat-action-block" id="cta-block-placement">
-            <div class="chat-recommended">
-              <strong>Both findings point to the same root cause:</strong> The 3 new DSP buyers competed mainly in Audience Targeted inventory on Mobile In-Feed — where demand pressure was highest.
-            </div>
-            <div class="chat-action-rows">
-              <div class="chat-action-row">
-                <button class="chat-action-btn chat-action-btn-secondary">
-                  <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
+            <div style="margin-bottom:12px;">
+              <div style="font-size:11px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Suggested next steps</div>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                <button style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-size:12px;color:#374151;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap;line-height:1.4;">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5v2M6.5 9.5v2M1.5 6.5h2M9.5 6.5h2" stroke="#6366f1" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.5" cy="6.5" r="2.3" stroke="#6366f1" stroke-width="1.3"/></svg>
+                  Set alert for this placement
+                </button>
+                <button style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-size:12px;color:#374151;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap;line-height:1.4;">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M8 3.5l3 3-3 3" stroke="#6366f1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   Compare to Brazil &amp; Mexico
                 </button>
-                <button class="chat-action-btn chat-action-btn-primary">
-                  <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16" style="filter:brightness(0) invert(1)">
-                  Create placement alert
+                <button style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-size:12px;color:#374151;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap;line-height:1.4;">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M9 1.5H4a1 1 0 00-1 1v8a1 1 0 001 1h5a1 1 0 001-1v-8a1 1 0 00-1-1zM6.5 7.5v2M5 8.5l1.5 1.5L8 8.5" stroke="#6366f1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Export finding
                 </button>
               </div>
             </div>
@@ -1781,11 +1654,11 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const desc      = block3.querySelector('.ai-description');
-      const chartCard = block3.querySelector('.rel-card');
-      const findings  = block3.querySelector('.cpm-findings-box');
+      const callout   = block3.querySelector('.cpm-callout');
+      const secondary = block3.querySelector('.cpm-secondary');
       const cta       = block3.querySelector('.chat-action-block');
 
-      [desc, chartCard, findings, cta].forEach(el => {
+      [desc, callout, secondary, cta].forEach(el => {
         if (!el) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(7px)';
@@ -1793,9 +1666,9 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       let t = 120;
-      streamEl(desc, t);      t += 550;
-      streamEl(chartCard, t); t += 700;
-      streamEl(findings, t);  t += 500;
+      streamEl(desc, t);     t += 480;
+      streamEl(callout, t);  t += 580;
+      streamEl(secondary, t); t += 450;
       streamEl(cta, t);
 
     }, HARDEN_TOTAL + 600);
