@@ -127,7 +127,7 @@
   /* ── CHAT AREA ── */
   .chat-area {
     display: flex; flex-direction: column; gap: 16px;
-    flex: 1; min-height: 0; padding: 24px 20% 16px;
+    flex: 1; min-height: 0; padding: 24px max(20%, calc(50% - 410px)) 16px;
     overflow-y: auto; position: relative; z-index: 1;
     scroll-behavior: smooth;
   }
@@ -641,7 +641,7 @@
   .agent-table tbody tr.row-selected td { background: #EEF5FF; }
 
   /* ── PROMPT BAR ── */
-  .prompt-wrap { padding: 0 20% 8px; flex-shrink: 0; position: relative; z-index: 1; }
+  .prompt-wrap { padding: 0 max(20%, calc(50% - 410px)) 8px; flex-shrink: 0; position: relative; z-index: 1; }
   .prompt-box {
     background: #fff; border: 1px solid #d0d4e4; border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.06);
