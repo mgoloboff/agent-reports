@@ -720,7 +720,7 @@
   .rel-edge { fill: none; stroke: #94a3b8; stroke-width: 1.5; transition: stroke 0.25s, opacity 0.25s, stroke-width 0.25s; }
   .rel-edge.dimmed { opacity: 0.1; }
   .rel-edge.lit { stroke: #6366f1; stroke-width: 2.5; opacity: 1; }
-  .rel-edge-label { font-size: 11px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; transition: opacity 0.25s, fill 0.25s; }
+  .rel-edge-label { font-size: 11px; fill: #64748b; font-family: 'Figtree', system-ui, sans-serif; font-weight: 500; text-anchor: middle; transition: opacity 0.25s, fill 0.25s; }
   .rel-edge-label.dimmed { opacity: 0.08; }
   .rel-edge-label.lit { fill: #6366f1; font-weight: 600; opacity: 1; }
   .rel-detail {
@@ -928,8 +928,8 @@
               <!-- Edge labels -->
               <text class="rel-edge-label rel-anim" data-from="competitor" data-to="supply" style="animation-delay:0.4s" x="232" y="64">–$40K/wk</text>
               <text class="rel-edge-label rel-anim" data-from="blackfriday" data-to="demand" style="animation-delay:0.5s" x="232" y="214">peak season</text>
-              <text class="rel-edge-label rel-anim" data-from="supply" data-to="cpm" style="animation-delay:0.7s" x="472" y="98">–23% impr.</text>
-              <text class="rel-edge-label rel-anim" data-from="demand" data-to="cpm" style="animation-delay:0.8s" x="472" y="192">+3 buyers</text>
+              <text class="rel-edge-label rel-anim" data-from="supply" data-to="cpm" style="animation-delay:0.7s" x="490" y="100">–23% impr.</text>
+              <text class="rel-edge-label rel-anim" data-from="demand" data-to="cpm" style="animation-delay:0.8s" x="490" y="178">+3 buyers</text>
               <!-- Node 1: Competitor Exit -->
               <g class="rel-node rel-anim" style="animation-delay:0.1s" data-id="competitor" onclick="relSelect('competitor')">
                 <rect class="rel-node-bg" x="15" y="32" width="185" height="80" rx="10"/>
@@ -954,8 +954,8 @@
                 <text class="rel-node-label" x="277" y="55">Supply –23%</text>
                 <text class="rel-node-sub" x="277" y="73">vs prior week</text>
                 <text class="rel-node-kind" x="277" y="100">INVENTORY</text>
-                <circle cx="444" cy="97" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="384" y="101">Warning</text>
+                <circle cx="381" cy="97" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="390" y="101">Warning</text>
               </g>
               <!-- Node 4: Demand Surge -->
               <g class="rel-node rel-anim" style="animation-delay:0.35s" data-id="demand" onclick="relSelect('demand')">
@@ -963,8 +963,8 @@
                 <text class="rel-node-label" x="277" y="205">Demand Surge</text>
                 <text class="rel-node-sub" x="277" y="223">+3 new buyers entered</text>
                 <text class="rel-node-kind" x="277" y="250">MARKET</text>
-                <circle cx="444" cy="247" r="4" class="rel-health-warning"/>
-                <text class="rel-health-text rel-health-warning" x="384" y="251">Warning</text>
+                <circle cx="381" cy="247" r="4" class="rel-health-warning"/>
+                <text class="rel-health-text rel-health-warning" x="390" y="251">Warning</text>
               </g>
               <!-- Node 5: Argentina CPM (outcome) -->
               <g class="rel-node rel-anim active" style="animation-delay:0.5s" data-id="cpm" onclick="relSelect('cpm')">
@@ -972,8 +972,8 @@
                 <text class="rel-node-label" x="542" y="122">Argentina CPM</text>
                 <text class="rel-node-sub" x="542" y="142">↑ 11% · $5.14 peak</text>
                 <text class="rel-node-kind" x="542" y="174">METRIC</text>
-                <circle cx="709" cy="171" r="4" class="rel-health-critical"/>
-                <text class="rel-health-text rel-health-critical" x="646" y="175">Critical</text>
+                <circle cx="652" cy="171" r="4" class="rel-health-critical"/>
+                <text class="rel-health-text rel-health-critical" x="661" y="175">Critical</text>
               </g>
             </svg>
           </div>
