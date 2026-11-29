@@ -1035,174 +1035,187 @@
           <div class="avatar-wrap">
             <img src="../uploads/deployment-overview/avatar-1.png" alt="User" width="32" height="32">
           </div>
-          <div class="user-bubble">Review hardening plan</div>
+          <div class="user-bubble">Which placements drove it?</div>
         </div>
       </div>
 
       <div class="hidden" id="ai-block-3">
         <div class="ai-response fade-in">
-          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Here's the hardening plan. I can apply policies immediately to <strong>3 eligible agents</strong>. The other 3 need manual review before changes can be made.</span></p>
+          <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Here's the CPM breakdown by placement and inventory segment — <strong>Nov 11–17 vs Nov 18–24</strong>. Mobile In-Feed is the main story.</span></p>
 
-          <div class="plan-section">
-            <div class="plan-section-title">3 Eligible — ready to apply</div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Emma<span class="plan-item-role">Campaign tracker</span></span><span class="plan-item-reason">Apply MFA enforcement + restrict Google Ads write scope to approved lists</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Write access</span>
-                      <span class="plan-change-preview-rationale">Agent has admin-level write access to ad platform</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">write+admin</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">read-only · approved-lists</span>
-                    </div>
-                  </div>
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Authentication</span>
-                      <span class="plan-change-preview-rationale">No MFA enforced on API credentials</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">None</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">MFA enforced</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">Okta Scopes API · Agent Registry</span>
-                  </div>
-                </div>
-              </div>
+          <!-- CPM Stacked Bar Chart -->
+          <div class="rel-card" style="padding:20px 24px 16px;margin-bottom:16px;">
+            <div class="rel-title">CPM by Placement &amp; Inventory Segment</div>
+            <div class="rel-desc">Nov 11–17 vs Nov 18–24, 2026 · Amazon DSP · Argentina</div>
+            <div class="rel-canvas" style="margin-top:16px;">
+              <svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;overflow:visible;display:block">
+                <!-- Grid -->
+                <line x1="80" y1="240" x2="630" y2="240" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="80" y1="209" x2="630" y2="209" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="80" y1="177" x2="630" y2="177" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="80" y1="146" x2="630" y2="146" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="80" y1="114" x2="630" y2="114" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="80" y1="83" x2="630" y2="83" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="80" y1="52" x2="630" y2="52" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+                <!-- Y-axis labels -->
+                <text x="72" y="244" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$0</text>
+                <text x="72" y="213" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$1</text>
+                <text x="72" y="181" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$2</text>
+                <text x="72" y="150" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$3</text>
+                <text x="72" y="118" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$4</text>
+                <text x="72" y="87" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$5</text>
+                <text x="72" y="56" text-anchor="end" font-size="10" fill="#9ca3af" font-family="Inter,sans-serif">$6</text>
+                <!-- Group tick marks -->
+                <line x1="80" y1="240" x2="80" y2="244" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="220" y1="240" x2="220" y2="244" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="360" y1="240" x2="360" y2="244" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="500" y1="240" x2="500" y2="244" stroke="#d1d5db" stroke-width="1"/>
+                <line x1="630" y1="240" x2="630" y2="244" stroke="#d1d5db" stroke-width="1"/>
+
+                <!-- GROUP 1: Mobile In-Feed (center=150, prev x=103, curr x=157) -->
+                <!-- Prev bar: Remnant y=231 h=9, RON y=196 h=35, Ctx y=180 h=16, Aud y=101 h=79 -->
+                <rect x="103" y="231" width="40" height="9" fill="#e2e8f0"/>
+                <rect x="103" y="196" width="40" height="35" fill="#bfdbfe"/>
+                <rect x="103" y="180" width="40" height="16" fill="#bbf7d0"/>
+                <rect x="103" y="101" width="40" height="79" fill="#c7d2fe" rx="2"/>
+                <!-- Curr bar: Remnant y=231 h=9, RON y=196 h=35, Ctx y=180 h=16, Aud y=61 h=119 -->
+                <rect x="157" y="231" width="40" height="9" fill="#94a3b8"/>
+                <rect x="157" y="196" width="40" height="35" fill="#60a5fa"/>
+                <rect x="157" y="180" width="40" height="16" fill="#34d399"/>
+                <rect x="157" y="61" width="40" height="119" fill="#6366f1" rx="2"/>
+                <!-- Highlight ring on In-Feed Aud curr (key driver) -->
+                <rect x="155.5" y="59.5" width="43" height="121" fill="none" stroke="#4338ca" stroke-width="1.5" rx="3" opacity="0.65"/>
+                <!-- +$1.3 annotation to right -->
+                <text x="206" y="121" font-size="9.5" fill="#4338ca" font-weight="600" font-family="Inter,sans-serif">+$1.3</text>
+                <line x1="204" y1="119" x2="197" y2="119" stroke="#4338ca" stroke-width="0.9" opacity="0.6"/>
+                <!-- +30% delta above curr bar -->
+                <text x="177" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626" font-family="Inter,sans-serif">+30%</text>
+
+                <!-- GROUP 2: Interstitial (center=290, prev x=243, curr x=297) -->
+                <!-- Prev: Rem y=234 h=6, RON y=206 h=28, Ctx y=193 h=13, Aud y=136 h=57 -->
+                <rect x="243" y="234" width="40" height="6" fill="#e2e8f0"/>
+                <rect x="243" y="206" width="40" height="28" fill="#bfdbfe"/>
+                <rect x="243" y="193" width="40" height="13" fill="#bbf7d0"/>
+                <rect x="243" y="136" width="40" height="57" fill="#c7d2fe" rx="2"/>
+                <!-- Curr: Rem y=234 h=6, RON y=204 h=30, Ctx y=191 h=13, Aud y=125 h=66 -->
+                <rect x="297" y="234" width="40" height="6" fill="#94a3b8"/>
+                <rect x="297" y="204" width="40" height="30" fill="#60a5fa"/>
+                <rect x="297" y="191" width="40" height="13" fill="#34d399"/>
+                <rect x="297" y="125" width="40" height="66" fill="#6366f1" rx="2"/>
+                <!-- +11% delta -->
+                <text x="317" y="116" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706" font-family="Inter,sans-serif">+11%</text>
+
+                <!-- GROUP 3: Desktop Display (center=430, prev x=383, curr x=437) -->
+                <!-- Prev: Rem y=234 h=6, RON y=212 h=22, Ctx y=203 h=9, Aud y=159 h=44 -->
+                <rect x="383" y="234" width="40" height="6" fill="#e2e8f0"/>
+                <rect x="383" y="212" width="40" height="22" fill="#bfdbfe"/>
+                <rect x="383" y="203" width="40" height="9" fill="#bbf7d0"/>
+                <rect x="383" y="159" width="40" height="44" fill="#c7d2fe" rx="2"/>
+                <!-- Curr: Rem y=234 h=6, RON y=211 h=23, Ctx y=202 h=9, Aud y=155 h=47 -->
+                <rect x="437" y="234" width="40" height="6" fill="#94a3b8"/>
+                <rect x="437" y="211" width="40" height="23" fill="#60a5fa"/>
+                <rect x="437" y="202" width="40" height="9" fill="#34d399"/>
+                <rect x="437" y="155" width="40" height="47" fill="#6366f1" rx="2"/>
+                <!-- +5% delta -->
+                <text x="457" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280" font-family="Inter,sans-serif">+5%</text>
+
+                <!-- GROUP 4: CTV (center=570, prev x=523, curr x=577) -->
+                <!-- Prev: Rem y=231 h=9, RON y=187 h=44, Ctx y=168 h=19, Aud y=74 h=94 -->
+                <rect x="523" y="231" width="40" height="9" fill="#e2e8f0"/>
+                <rect x="523" y="187" width="40" height="44" fill="#bfdbfe"/>
+                <rect x="523" y="168" width="40" height="19" fill="#bbf7d0"/>
+                <rect x="523" y="74" width="40" height="94" fill="#c7d2fe" rx="2"/>
+                <!-- Curr: Rem y=229 h=11, RON y=182 h=47, Ctx y=162 h=20, Aud y=58 h=104 -->
+                <rect x="577" y="229" width="40" height="11" fill="#94a3b8"/>
+                <rect x="577" y="182" width="40" height="47" fill="#60a5fa"/>
+                <rect x="577" y="162" width="40" height="20" fill="#34d399"/>
+                <rect x="577" y="58" width="40" height="104" fill="#6366f1" rx="2"/>
+                <!-- +9% delta -->
+                <text x="597" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706" font-family="Inter,sans-serif">+9%</text>
+
+                <!-- Sub-labels: Prev / Curr -->
+                <text x="123" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
+                <text x="177" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
+                <text x="263" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
+                <text x="317" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
+                <text x="403" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
+                <text x="457" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
+                <text x="543" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Prev</text>
+                <text x="597" y="248" text-anchor="middle" font-size="9" fill="#9ca3af" font-family="Inter,sans-serif">Curr</text>
+
+                <!-- X-axis placement labels -->
+                <text x="150" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Mobile</text>
+                <text x="150" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">In-Feed</text>
+                <text x="290" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Mobile</text>
+                <text x="290" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Interstitial</text>
+                <text x="430" y="262" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Desktop</text>
+                <text x="430" y="275" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">Display</text>
+                <text x="570" y="268" text-anchor="middle" font-size="11" fill="#374151" font-family="Inter,sans-serif" font-weight="500">CTV</text>
+              </svg>
             </div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Noah<span class="plan-item-role">Content scheduler</span></span><span class="plan-item-reason">Apply MFA enforcement + limit HubSpot access to read-only for non-deal records</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">CRM access</span>
-                      <span class="plan-change-preview-rationale">Agent has full access including sensitive deal records</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">full-access</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">read-only (non-deal)</span>
-                    </div>
-                  </div>
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Authentication</span>
-                      <span class="plan-change-preview-rationale">No MFA enforced on API credentials</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">None</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">MFA enforced</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">Okta Scopes API · Agent Registry</span>
-                  </div>
-                </div>
+            <!-- Legend -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;flex-wrap:wrap;gap:10px;">
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#6366f1;flex-shrink:0;display:inline-block"></span>Audience Targeted</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#60a5fa;flex-shrink:0;display:inline-block"></span>Run of Network</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#34d399;flex-shrink:0;display:inline-block"></span>Contextual</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#374151"><span style="width:10px;height:10px;border-radius:2px;background:#94a3b8;flex-shrink:0;display:inline-block"></span>Remnant</span>
               </div>
-            </div>
-            <div class="plan-item">
-              <div class="plan-icon eligible"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 4" stroke="#037F4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Ella<span class="plan-item-role">Analytics reader</span></span><span class="plan-item-reason">Already has active policy — refresh token rotation schedule to 30 days</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="plan-item-detail">
-                <div class="plan-change-preview">
-                  <div class="plan-change-preview-row">
-                    <div class="plan-change-preview-meta">
-                      <span class="plan-change-preview-field">Session length</span>
-                      <span class="plan-change-preview-rationale">Credentials set to expire every 90 days — above policy limit</span>
-                    </div>
-                    <div class="result-change-values">
-                      <span class="result-val-before">90 days</span>
-                      <span class="result-val-arrow">→</span>
-                      <span class="result-val-after">30 days</span>
-                    </div>
-                  </div>
-                  <div class="plan-source-row">
-                    <span class="plan-source-label">Source</span>
-                    <span class="plan-source-sep">·</span>
-                    <span class="plan-source-val">IAM Policy Engine</span>
-                  </div>
-                </div>
+              <div style="display:flex;gap:10px;">
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af"><span style="width:14px;height:8px;border-radius:1px;background:#c7d2fe;flex-shrink:0;display:inline-block"></span>Nov 11–17</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#9ca3af"><span style="width:14px;height:8px;border-radius:1px;background:#6366f1;flex-shrink:0;display:inline-block"></span>Nov 18–24</span>
               </div>
             </div>
           </div>
 
-          <div class="plan-section">
-            <div class="plan-section-title">3 Blocked — requires manual review</div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Lucas<span class="plan-item-role">Social monitor</span></span><span class="plan-item-reason">Owner was offboarded — no active owner to approve policy changes</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-assign" onclick="event.stopPropagation()">Assign new owner →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Owner</span><span class="plan-detail-val">Daniel S. · offboarded Oct 12, 2026</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Blocker</span><span class="plan-detail-val">active owner required to authorize policy changes</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">HR Directory</span></div>
+          <!-- Key findings -->
+          <div class="cpm-findings-box" style="border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:16px;background:#fafafa;">
+            <div style="font-size:11px;font-weight:600;color:#6b7280;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:10px;">Key contributors to the +11% CPM spike</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fef2f2;border-radius:7px;margin-bottom:7px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0;display:inline-block"></span>
+              <div style="flex:1;min-width:0;">
+                <span style="font-size:13px;font-weight:600;color:#1f2937;display:block;">Mobile In-Feed → Audience Targeted</span>
+                <span style="font-size:12px;color:#6b7280;">$2.50 → $3.80 &nbsp;·&nbsp; +$1.30 &nbsp;·&nbsp; +52%</span>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#dc2626;background:#fee2e2;border-radius:4px;padding:2px 7px;flex-shrink:0;white-space:nowrap;">Top driver</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fffbeb;border-radius:7px;margin-bottom:7px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;flex-shrink:0;display:inline-block"></span>
+              <div style="flex:1;min-width:0;">
+                <span style="font-size:13px;font-weight:600;color:#1f2937;display:block;">CTV → Audience Targeted</span>
+                <span style="font-size:12px;color:#6b7280;">$3.00 → $3.30 &nbsp;·&nbsp; +$0.30 &nbsp;·&nbsp; +10%</span>
               </div>
             </div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Aria<span class="plan-item-role">Email automator</span></span><span class="plan-item-reason">App was discovered (not provisioned) — Mailchimp access must be reviewed first</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-catalog" onclick="event.stopPropagation()">Review in App Catalog →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">App</span><span class="plan-detail-val">Mailchimp · status: Discovered (Shadow IT)</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Detected</span><span class="plan-detail-val">Oct 5, 2026 via catalog scan</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">App Catalog</span></div>
-              </div>
-            </div>
-            <div class="plan-item">
-              <div class="plan-icon blocked"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 9L3 3" stroke="#DF2F4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="plan-item-body"><span class="plan-item-name">Mia<span class="plan-item-role">Lead qualifier</span></span><span class="plan-item-reason">No HR record found — identity cannot be verified before hardening Salesforce access</span></div>
-              <svg class="plan-chevron" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="plan-action-btn plan-action-resolve" onclick="event.stopPropagation()">Resolve identity gap →</span>
-              <div class="plan-item-detail">
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Identity</span><span class="plan-detail-val">no Workday HR record found</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Last checked</span><span class="plan-detail-val">Oct 29, 2026</span></div>
-                <div class="plan-detail-row"><span class="plan-detail-lbl">Source</span><span class="plan-detail-val" style="color:#9699A6">HR Directory · Workday</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#d1d5db;flex-shrink:0;display:inline-block"></span>
+              <div style="flex:1;min-width:0;">
+                <span style="font-size:13px;font-weight:500;color:#6b7280;display:block;">Desktop Display</span>
+                <span style="font-size:12px;color:#9ca3af;">All segments flat &nbsp;·&nbsp; +5% total</span>
               </div>
             </div>
           </div>
 
           <!-- CTA 2 -->
-          <div class="chat-action-block" id="cta-block-2">
+          <div class="chat-action-block" id="cta-block-placement">
             <div class="chat-recommended">
-              <strong>Recommended next step:</strong> Apply hardening to the 3 eligible agents now and flag the rest for your security team.
+              <strong>Both findings point to the same root cause:</strong> The 3 new DSP buyers competed mainly in Audience Targeted inventory on Mobile In-Feed — where demand pressure was highest.
             </div>
             <div class="chat-action-rows">
               <div class="chat-action-row">
                 <button class="chat-action-btn chat-action-btn-secondary">
                   <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16">
-                  Export report
+                  Compare to Brazil &amp; Mexico
                 </button>
-                <button class="chat-action-btn chat-action-btn-primary" id="btn-apply" onclick="stepApply()">
+                <button class="chat-action-btn chat-action-btn-primary">
                   <img src="../uploads/deployment-overview/icon-enter-arrow.svg" class="enter-arrow" alt="" width="16" height="16" style="filter:brightness(0) invert(1)">
-                  Apply to 3 eligible now
+                  Create placement alert
                 </button>
               </div>
             </div>
             <div class="sources-row" id="block3-sources">
               <span class="sources-label">Sources</span>
-              <span class="source-chip" data-source="IAM Policy Engine">IAM Policy Engine</span>
-              <span class="source-chip" data-source="Okta Scopes API">Okta Scopes API</span>
-              <span class="source-chip" data-source="Agent Registry">Agent Registry</span>
+              <span class="source-chip">Amazon DSP Reporting API</span>
+              <span class="source-chip">Campaign data Nov 2026</span>
             </div>
             <div class="chat-action-feedback">
               <button class="chat-feedback-btn" title="Helpful" onclick="this.classList.toggle('active-up')">
@@ -1687,7 +1700,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="loader-icon">
               <img class="loader-spin" id="proc-loader" src="../uploads/deployment-overview/icon-loader.svg" alt="" width="16" height="16">
             </div>
-            <span class="thinking-title" id="proc-title">Reviewing hardening plan...</span>
+            <span class="thinking-title" id="proc-title">Analyzing placement-level CPM...</span>
           </div>
           <div class="chevron-icon">
             <img src="../uploads/deployment-overview/icon-chevron-down.svg" alt="" width="20" height="20" id="proc-chevron-img">
@@ -1707,12 +1720,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     const HARDEN_STEPS = [
-      { icon: '../uploads/deployment-overview/icon-shield.svg',       text: 'Checking MFA status across Emma, Noah, and Ella…',   startMs: 450,  runMs: 1350 },
-      { icon: '../uploads/deployment-overview/icon-lock-keyhole.svg', text: 'Evaluating write permissions against approved scopes…', startMs: 1900, runMs: 1200 },
-      { icon: '../uploads/deployment-overview/icon-versioning.svg',   text: 'Reviewing token expiry schedules…',                  startMs: 3200, runMs: 1100 },
-      { icon: '../uploads/deployment-overview/icon-mark-done.svg',    text: 'Identifying agents that need manual review…',        startMs: 4400, runMs: 1300 },
+      { icon: '../uploads/deployment-overview/icon-shield.svg',       text: 'Querying placement-level CPM data for Nov 11–24…',      startMs: 400,  runMs: 1200 },
+      { icon: '../uploads/deployment-overview/icon-lock-keyhole.svg', text: 'Segmenting by inventory type…',                        startMs: 1700, runMs: 1000 },
+      { icon: '../uploads/deployment-overview/icon-versioning.svg',   text: 'Comparing to prior-week baseline…',                    startMs: 2800, runMs: 1100 },
+      { icon: '../uploads/deployment-overview/icon-mark-done.svg',    text: 'Identifying top contributors to CPM shift…',           startMs: 4000, runMs: 1200 },
     ];
-    const HARDEN_TOTAL = 5900;
+    const HARDEN_TOTAL = 5400;
 
     const procBody = document.getElementById('proc-body');
 
@@ -1736,7 +1749,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(() => {
       const card = document.getElementById('proc-card');
       card.classList.add('done', 'is-collapsed');
-      document.getElementById('proc-title').textContent = 'Hardening applied';
+      document.getElementById('proc-title').textContent = 'Analysis complete';
       const loader = document.getElementById('proc-loader');
       loader.classList.remove('loader-spin');
       loader.src = '../uploads/deployment-overview/icon-mark-done.svg';
@@ -1768,43 +1781,22 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const desc      = block3.querySelector('.ai-description');
-      const sources   = block3.querySelector('#block3-sources');
-      const sections  = block3.querySelectorAll('.plan-section');
-      const sec0title = sections[0]?.querySelector('.plan-section-title');
-      const sec1title = sections[1]?.querySelector('.plan-section-title');
-      const items     = block3.querySelectorAll('.plan-item');
+      const chartCard = block3.querySelector('.rel-card');
+      const findings  = block3.querySelector('.cpm-findings-box');
       const cta       = block3.querySelector('.chat-action-block');
 
-      // Pre-hide elements that need to stream in (plan-items already opacity:0 via CSS)
-      [desc, sec0title, sec1title, cta, sources].forEach(el => {
+      [desc, chartCard, findings, cta].forEach(el => {
         if (!el) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(7px)';
-        el.style.transition = 'opacity 300ms ease, transform 300ms cubic-bezier(0.22,1,0.36,1)';
+        el.style.transition = 'opacity 350ms ease, transform 350ms cubic-bezier(0.22,1,0.36,1)';
       });
 
       let t = 120;
-      streamEl(desc, t);       t += 480;
-      streamEl(sec0title, t);  t += 320;
-      // 3 eligible items
-      for (let i = 0; i < 3; i++) {
-        const item = items[i];
-        if (!item) continue;
-        setTimeout((el => () => { el.classList.add('visible'); })(item), t);
-        t += 340;
-      }
-      t += 240;
-      streamEl(sec1title, t);  t += 320;
-      // 3 blocked items
-      for (let i = 3; i < 6; i++) {
-        const item = items[i];
-        if (!item) continue;
-        setTimeout((el => () => { el.classList.add('visible'); })(item), t);
-        t += 340;
-      }
-      t += 280;
-      streamEl(cta, t);        t += 400;
-      streamEl(sources, t);
+      streamEl(desc, t);      t += 550;
+      streamEl(chartCard, t); t += 700;
+      streamEl(findings, t);  t += 500;
+      streamEl(cta, t);
 
     }, HARDEN_TOTAL + 600);
   };
