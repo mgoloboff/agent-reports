@@ -1043,28 +1043,79 @@
         <div class="ai-response fade-in">
           <p class="ai-description" style="display:flex;align-items:flex-start;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#EEF2FF"/><rect x="11" y="1.5" width="2" height="3.5" rx="1" fill="#818CF8"/><circle cx="12" cy="1.5" r="1.5" fill="#6366F1"/><rect x="4" y="6.5" width="16" height="12" rx="3" fill="white" stroke="#C7D2FE" stroke-width="1"/><circle cx="9" cy="11.5" r="2" fill="#6366F1"/><circle cx="15" cy="11.5" r="2" fill="#6366F1"/><circle cx="9.7" cy="10.9" r="0.7" fill="white"/><circle cx="15.7" cy="10.9" r="0.7" fill="white"/><path d="M9 14.5 Q12 16.5 15 14.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>Mobile In-Feed drove almost all of it — specifically the <strong>Audience Targeted</strong> segment. The other placements barely moved.</span></p>
 
-          <!-- Main finding callout -->
-          <div class="cpm-callout" style="display:flex;align-items:flex-start;gap:12px;background:rgba(249,115,22,0.10);border-radius:6px;padding:12px;margin-bottom:12px;">
-            <span style="display:inline-flex;width:32px;height:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:6px;background:rgba(249,115,22,0.15);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            </span>
-            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
-              <p style="font-size:15px;line-height:1.3;font-weight:500;color:#1f2937;margin:0;">Mobile In-Feed → Audience Targeted</p>
-              <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0;">$2.50 → $3.80 this week &nbsp;·&nbsp; <strong style="color:#374151;font-weight:600;">+$1.30 CPM (+52%)</strong><br>The 3 new DSP buyers competed mainly here — this single segment accounts for most of the overall +11%.</p>
+          <!-- InsightCard: CPM by placement -->
+          <style>
+            .bub-g{cursor:pointer;}
+            .bub-g circle{transform-box:fill-box;transform-origin:center;transition:transform 0.18s ease,opacity 0.15s ease;}
+            .bub-g:hover circle{transform:scale(1.06);}
+            .bub-g:hover~.bub-g circle,.bub-g:has(~.bub-g:hover) circle{opacity:0.6;}
+          </style>
+          <div style="border:1px solid #e8e7f0;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#fff;">
+            <!-- Header zone -->
+            <div style="padding:14px 16px 12px;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:14px;font-weight:700;color:#1c2833;line-height:1.3;">CPM by placement</span>
+                <span style="font-size:11px;color:#767676;white-space:nowrap;margin-top:2px;">Nov 11–24</span>
+              </div>
+              <p style="margin:0;font-size:13px;line-height:1.5;color:#374151;">Mobile In-Feed → Audience Targeted drove <strong>~82%</strong> of the CPM spike — the other placements were nearly flat.</p>
+            </div>
+            <!-- Divider -->
+            <div style="height:1px;background:#e8e7f0;"></div>
+            <!-- Visual zone -->
+            <div style="padding:16px 16px 10px;position:relative;" id="bbl-wrap">
+              <div id="bbl-tip" style="display:none;position:absolute;z-index:10;background:#1c2833;color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.6;pointer-events:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.2);transform:translateX(-50%);"></div>
+              <div style="display:flex;justify-content:center;">
+                <svg viewBox="0 0 280 190" width="260" height="180" style="display:block;overflow:visible;">
+                  <g class="bub-g" onmouseenter="bblShow(event,'mobile')" onmouseleave="bblHide()">
+                    <circle cx="100" cy="102" r="80" fill="#2d6a4f"/>
+                    <text x="100" y="91" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(255,255,255,0.9)" font-family="Figtree,system-ui,sans-serif">Mobile In-Feed</text>
+                    <text x="100" y="104" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.6)" font-family="Figtree,system-ui,sans-serif">Audience Targeted</text>
+                    <text x="100" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="white" font-family="Figtree,system-ui,sans-serif">+$1.30</text>
+                  </g>
+                  <g class="bub-g" onmouseenter="bblShow(event,'ctv')" onmouseleave="bblHide()">
+                    <circle cx="222" cy="80" r="36" fill="#52b788"/>
+                    <text x="222" y="78" text-anchor="middle" font-size="10" font-weight="600" fill="white" font-family="Figtree,system-ui,sans-serif">CTV</text>
+                    <text x="222" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="white" font-family="Figtree,system-ui,sans-serif">+$0.30</text>
+                  </g>
+                  <g class="bub-g" onmouseenter="bblShow(event,'desktop')" onmouseleave="bblHide()">
+                    <circle cx="238" cy="141" r="19" fill="#b7e4c7"/>
+                    <text x="238" y="145" text-anchor="middle" font-size="9" fill="#2d6a4f" font-family="Figtree,system-ui,sans-serif">flat</text>
+                  </g>
+                </svg>
+              </div>
+              <!-- Legend (small bubbles only) -->
+              <div style="display:flex;align-items:center;gap:14px;margin-top:2px;padding:0 2px;">
+                <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#767676;"><span style="width:7px;height:7px;border-radius:50%;background:#b7e4c7;display:inline-block;"></span>Desktop Display · flat</span>
+              </div>
+            </div>
+            <!-- Divider -->
+            <div style="height:1px;background:#e8e7f0;"></div>
+            <!-- CTA -->
+            <div style="padding:10px 16px;">
+              <a style="font-size:13px;font-weight:600;color:#1c2833;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">See placement details <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3.5l4 3.5-4 3.5" stroke="#1c2833" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </div>
-
-          <!-- Secondary findings -->
-          <div class="cpm-secondary" style="margin-bottom:16px;display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
-              <span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
-              <span style="font-size:12px;color:#374151;line-height:1.5;"><strong>CTV → Audience Targeted</strong> also moved — $3.00 → $3.30, +$0.30 (+10%). Same demand pressure, smaller magnitude.</span>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 12px;background:#fafafa;border-radius:8px;border:1px solid #f1f5f9;">
-              <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;flex-shrink:0;display:inline-block;margin-top:4px;"></span>
-              <span style="font-size:12px;color:#9ca3af;line-height:1.5;"><strong style="color:#6b7280;">Desktop Display</strong> — flat across all segments. Not a factor in this spike.</span>
-            </div>
-          </div>
+          <script>
+          (function(){
+            var tips = {
+              mobile:  '$2.50 → $3.80 · <strong>+$1.30 CPM (+52%)</strong><br><span style="opacity:.65">3 new DSP buyers competed here</span>',
+              ctv:     '$3.00 → $3.30 · <strong>+$0.30 CPM (+10%)</strong><br><span style="opacity:.65">Same pressure, smaller magnitude</span>',
+              desktop: '<strong>Flat</strong> across all segments<br><span style="opacity:.65">No contribution to this spike</span>'
+            };
+            window.bblShow = function(e, key) {
+              var tip = document.getElementById('bbl-tip');
+              tip.innerHTML = tips[key];
+              tip.style.display = 'block';
+              var wrap = document.getElementById('bbl-wrap');
+              var rect = wrap.getBoundingClientRect();
+              tip.style.left = (e.clientX - rect.left) + 'px';
+              tip.style.top  = Math.max(4, e.clientY - rect.top - tip.offsetHeight - 14) + 'px';
+            };
+            window.bblHide = function() {
+              document.getElementById('bbl-tip').style.display = 'none';
+            };
+          })();
+          </script>
 
           <!-- CTA 2 with follow-up actions -->
           <div class="chat-action-block" id="cta-block-placement">
