@@ -1618,7 +1618,7 @@
       var query = this.value.trim() || suggestionInner.textContent.trim();
       if (query) {
         try { sessionStorage.setItem('ah_question', query); sessionStorage.setItem('ah_context', selectedText); } catch(e) {}
-        window.location.href = '/agent-hardening.html';
+        window.location.href = 'agent-hardening.html';
       }
     } else if (e.key === 'Escape') {
       bar.classList.remove('chat-mode', 'visible');
