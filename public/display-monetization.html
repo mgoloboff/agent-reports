@@ -808,6 +808,7 @@
     }
     .chat-input::placeholder { color: rgba(28,40,51,0.35); }
     .chat-input:focus::placeholder { color: transparent; }
+    .chat-input.suggesting { caret-color: transparent; }
     .chat-suggestion {
       position: absolute;
       pointer-events: none;
@@ -1586,6 +1587,7 @@
     suggestionInner.textContent = '';
     suggestionInner.style.transform = '';
     suggestionEl.style.display = 'block';
+    document.getElementById('chatInput').classList.add('suggesting');
     function typeNext() {
       if (typingIdx <= SUGGESTION_TEXT.length && document.getElementById('chatInput').value.length === 0) {
         suggestionInner.textContent = SUGGESTION_TEXT.slice(0, typingIdx);
@@ -1603,6 +1605,7 @@
     suggestionInner.textContent = '';
     suggestionInner.style.transform = '';
     typingIdx = 0;
+    document.getElementById('chatInput').classList.remove('suggesting');
   }
 
   document.getElementById('chatInput').addEventListener('focus', startTyping);
